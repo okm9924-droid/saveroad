@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>안전지대로 - 시니어 낙상예방 운동</title>
+<style>
+  :root{
+    --green:#1976d2;        /* 대표 하늘/파랑 */
+    --green-dark:#0d3b66;   /* 남색 */
+    --green-light:#e3f2fd;  /* 연한 하늘색 */
+    --orange:#0288d1;       /* 포인트(하늘색) */
+    --text:#1a1a1a;
+    --muted:#555;
+    --bg:#f3f7fb;
+    --card:#ffffff;
+    --border:#cfdcea;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    font-size:20px;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1080px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:#fff;border-bottom:2px solid var(--border);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    height:76px;flex-wrap:nowrap;
+  }
+  .logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;color:var(--green-dark);white-space:nowrap;flex:0 0 auto;}
+  .logo .mark{
+    width:40px;height:40px;border-radius:12px;background:var(--green);
+    color:#fff;display:grid;place-items:center;font-size:22px;flex:0 0 auto;
+  }
+  nav ul{display:flex;gap:2px;list-style:none;flex-wrap:nowrap;}
+  nav a{
+    display:block;padding:9px 11px;border-radius:10px;font-size:17px;font-weight:600;color:var(--muted);white-space:nowrap;
+  }
+  nav a:hover,nav a:focus{background:var(--green-light);color:var(--green-dark);}
+  .header-right{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+  .menu-btn{display:none;font-size:32px;line-height:1;background:none;border:none;cursor:pointer;color:var(--green-dark);padding:4px 8px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);
+    color:#fff;padding:64px 0;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;}
+  .hero h1{font-size:48px;line-height:1.25;margin-bottom:20px;}
+  .hero p{font-size:22px;margin-bottom:32px;opacity:.95;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:16px 28px;border-radius:12px;font-size:20px;font-weight:700;
+    cursor:pointer;border:none;transition:transform .1s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--orange);color:#fff;}
+  .btn-white{background:#fff;color:var(--green-dark);}
+  .btn-outline{background:transparent;color:#fff;border:2px solid #fff;}
+  .hero-card{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    border-radius:var(--radius);padding:28px;
+  }
+  .hero-card h3{font-size:22px;margin-bottom:14px;}
+  .hero-card .stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:19px;}
+  .hero-card .stat:last-child{border-bottom:none;}
+  .hero-card .stat b{font-size:24px;}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0;}
+  section:nth-of-type(even){background:#fff;}
+  .section-head{text-align:center;margin-bottom:44px;}
+  .section-head .tag{
+    display:inline-block;background:var(--green-light);color:var(--green-dark);
+    padding:6px 16px;border-radius:999px;font-size:17px;font-weight:700;margin-bottom:12px;
+  }
+  .section-head h2{font-size:38px;color:var(--green-dark);}
+  .section-head p{font-size:20px;color:var(--muted);margin-top:10px;}
+
+  .grid{display:grid;gap:24px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+
+  .card{
+    background:var(--card);border:2px solid var(--border);border-radius:var(--radius);
+    padding:28px;transition:box-shadow .15s,transform .15s;
+  }
+  .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.08);transform:translateY(-4px);}
+  .card .ico{
+    width:64px;height:64px;border-radius:16px;background:var(--green-light);
+    display:grid;place-items:center;font-size:34px;margin-bottom:16px;
+  }
+  .card h3{font-size:24px;margin-bottom:8px;color:var(--green-dark);}
+  .card p{font-size:18px;color:var(--muted);}
+
+  /* exercise cards */
+  .ex-media{
+    height:150px;border-radius:12px;margin-bottom:16px;display:grid;place-items:center;
+    font-size:56px;color:#fff;
+  }
+  .level{display:inline-block;font-size:15px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;}
+  .lv-easy{background:#e3f2fd;color:#1565c0;}
+  .lv-mid{background:#fff3e0;color:#e65100;}
+  .lv-hard{background:#fbe9e7;color:#c62828;}
+  .ex-meta{display:flex;gap:16px;font-size:16px;color:var(--muted);margin-top:12px;}
+
+  /* ---------- 부위별 사람 모형 (body explorer) ---------- */
+  .body-explorer{display:grid;grid-template-columns:340px 1fr;gap:30px;align-items:start;}
+  .body-left{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:22px;text-align:center;}
+  .body-fig{width:100%;max-width:280px;height:auto;margin:0 auto;display:block;}
+  .body-fig .bp-region{fill:#cfe0f2;stroke:#fff;stroke-width:2.5;cursor:pointer;transition:fill .15s,transform .15s;}
+  .body-fig .bp-region:hover{fill:#8fb8e0;}
+  .body-fig .bp-region:focus{outline:none;fill:#8fb8e0;}
+  .body-fig .bp-region.active{fill:var(--green);}
+  .body-fig .bp-static{fill:#e8eef6;stroke:#fff;stroke-width:2.5;}
+  .body-hint{font-size:15px;color:var(--muted);margin-top:6px;}
+  .bp-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;}
+  .bp-chip{border:2px solid var(--border);background:#fff;color:var(--text);border-radius:999px;
+    padding:9px 15px;font-size:16px;font-weight:700;cursor:pointer;}
+  .bp-chip:hover{border-color:var(--green);color:var(--green-dark);}
+  .bp-chip.active{background:var(--green);border-color:var(--green);color:#fff;}
+
+  .body-panel{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:26px;min-height:360px;}
+  .bp-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    height:320px;color:var(--muted);gap:12px;}
+  .bp-empty .big{font-size:52px;}
+  .bp-title{font-size:26px;font-weight:800;color:var(--green-dark);display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .bp-muscle{display:inline-block;font-size:16px;font-weight:700;color:var(--green-dark);
+    background:var(--green-light);border-radius:999px;padding:6px 14px;margin-bottom:18px;}
+  .bp-block{margin-bottom:18px;}
+  .bp-block h4{font-size:19px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .bp-block p{font-size:18px;line-height:1.6;color:var(--text);}
+  .bp-block.why{background:var(--green-light);border-radius:14px;padding:16px 18px;}
+  .bp-block.why h4{color:var(--green-dark);}
+  .bp-ex-title{font-size:19px;font-weight:800;margin:20px 0 10px;display:flex;align-items:center;gap:8px;}
+  .bp-ex-list{display:flex;flex-wrap:wrap;gap:10px;}
+  .bp-ex-btn{border:2px solid var(--green);background:#fff;color:var(--green-dark);border-radius:12px;
+    padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+  .bp-ex-btn:hover{background:var(--green);color:#fff;}
+  .bp-face{fill:#5b6b7d;}
+  .bp-smile{fill:none;stroke:#5b6b7d;stroke-width:2.5;stroke-linecap:round;}
+  .bp-hint line,.bp-hint{fill:none;stroke:#fff;stroke-width:2;opacity:.55;pointer-events:none;stroke-linecap:round;}
+  .bp-label text{fill:#0d3b66;font-size:13px;font-weight:800;pointer-events:none;}
+  .bp-block ul{margin:8px 0 0;padding-left:22px;}
+  .bp-block li{font-size:17px;line-height:1.55;color:var(--text);margin-bottom:5px;}
+  .bp-tip{margin-top:18px;font-size:16px;line-height:1.5;color:#8a6d3b;background:#fff8e1;
+    border:1px solid #ffe0a3;border-radius:12px;padding:13px 16px;}
+  .bp-stretch-title{font-size:20px;font-weight:800;color:var(--green-dark);margin:20px 0 12px;display:flex;align-items:center;gap:8px;}
+  .bp-stretch-list{display:flex;flex-direction:column;gap:12px;}
+  .bp-stretch{border:2px solid var(--border);border-radius:14px;padding:14px 16px;}
+  .bp-stretch .bp-sub{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:var(--green);
+    border-radius:999px;padding:4px 13px;margin-bottom:8px;}
+  .bp-stretch b{display:block;font-size:18px;color:var(--green-dark);margin-bottom:5px;}
+  .bp-stretch p{font-size:16px;line-height:1.55;color:var(--text);}
+  .bp-hold{display:inline-block;font-size:14px;font-weight:700;color:var(--green-dark);
+    background:var(--green-light);border-radius:999px;padding:4px 12px;}
+  .bp-stretch-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;}
+
+  /* program */
+  .prog{display:flex;gap:20px;align-items:flex-start;}
+  .prog .week{
+    flex:0 0 90px;height:90px;border-radius:16px;background:var(--green);color:#fff;
+    display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.2;font-size:17px;
+  }
+  .prog-body{flex:1;}
+  .prog-body h3{font-size:23px;color:var(--green-dark);margin-bottom:6px;}
+  .progress-track{background:#e6ece7;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 6px;}
+  .progress-fill{height:100%;background:var(--orange);border-radius:999px;}
+
+  /* health center finder */
+  .finder{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:stretch;}
+  .finder-panel{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:26px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:18px;font-weight:700;margin-bottom:8px;}
+  .field select,.field input{
+    width:100%;padding:14px;font-size:19px;border:2px solid var(--border);border-radius:10px;background:#fff;
+  }
+  .center-list{list-style:none;}
+  .center-item{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:18px;border:2px solid var(--border);border-radius:12px;margin-bottom:14px;background:#fff;
+  }
+  .center-item{cursor:pointer;}
+  .center-item:hover{border-color:var(--green);}
+  .center-item.active{border-color:var(--green);background:var(--green-light);box-shadow:0 4px 14px rgba(25,118,210,.18);}
+  .center-item h4{font-size:21px;color:var(--green-dark);}
+  .center-item span{font-size:17px;color:var(--muted);}
+  .loc-btn{
+    display:inline-block;margin-top:10px;font-size:15px;font-weight:700;
+    color:var(--green-dark);background:#fff;border:1.5px solid var(--green);
+    border-radius:8px;padding:6px 12px;
+  }
+  .center-item.active .loc-btn{background:var(--green);color:#fff;}
+  .dist{flex:0 0 auto;background:var(--green-light);color:var(--green-dark);font-weight:700;padding:8px 14px;border-radius:999px;font-size:16px;}
+  .map-wrap{grid-column:1 / -1;margin-top:6px;}
+  .map-frame{
+    width:100%;height:340px;border:2px solid var(--border);
+    border-radius:var(--radius);display:block;
+  }
+  .finder-or{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--muted);font-size:15px;}
+  .finder-or::before,.finder-or::after{content:"";flex:1;height:1px;background:var(--border);}
+  .gps-note{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.6;word-break:keep-all;}
+  .gps-note.ok{color:#1b8a3a;font-weight:700;}
+  .gps-note.err{color:#c62828;font-weight:700;}
+
+  /* products */
+  .prod-media{height:170px;border-radius:12px;margin-bottom:16px;display:grid;place-items:center;font-size:60px;background:var(--green-light);}
+  .price{font-size:26px;font-weight:800;color:var(--orange);margin:8px 0;}
+  .price small{font-size:17px;color:#aaa;text-decoration:line-through;font-weight:500;margin-right:8px;}
+  .star{color:#ffb300;font-size:17px;}
+
+  /* consult */
+  .consult{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .expert{display:flex;gap:18px;align-items:center;background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:22px;}
+  .avatar{flex:0 0 76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:30px;}
+  .expert h4{font-size:22px;color:var(--green-dark);}
+  .expert .role{font-size:17px;color:var(--muted);}
+  .badge{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:6px;}
+  .consult-form{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:28px;}
+  textarea{width:100%;padding:14px;font-size:18px;border:2px solid var(--border);border-radius:10px;resize:vertical;min-height:110px;font-family:inherit;}
+
+  /* footer */
+  footer{background:var(--green-dark);color:#fff;padding:40px 0;text-align:center;}
+  footer .logo{color:#fff;justify-content:center;margin-bottom:10px;}
+  footer p{opacity:.85;font-size:17px;}
+
+  /* floating help */
+  .help-fab{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    background:var(--orange);color:#fff;border:none;border-radius:999px;
+    padding:16px 24px;font-size:20px;font-weight:800;cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+
+  /* ---------- 운동 영상 썸네일 ---------- */
+  .ex-thumb{
+    position:relative;height:150px;border-radius:12px;margin-bottom:16px;
+    display:grid;place-items:center;font-size:56px;color:#fff;cursor:pointer;
+    border:none;width:100%;
+  }
+  .ex-thumb .play-badge{
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:rgba(13,59,102,.35);border-radius:12px;opacity:0;transition:opacity .15s;
+  }
+  .ex-thumb:hover .play-badge,.ex-thumb:focus .play-badge{opacity:1;}
+  .ex-thumb .play-badge span{
+    width:66px;height:66px;border-radius:50%;background:#fff;color:var(--green-dark);
+    display:grid;place-items:center;font-size:30px;padding-left:5px;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .video-cta{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+    color:var(--green-dark);font-weight:700;font-size:16px;
+  }
+
+  /* ---------- 주차별 참고 영상 ---------- */
+  .week-videos{margin-top:44px;padding-top:36px;border-top:2px dashed var(--border);}
+  .wv-head{text-align:center;margin-bottom:28px;}
+  .wv-head h3{font-size:28px;color:var(--green-dark);margin-bottom:8px;}
+  .wv-head p{font-size:18px;color:var(--muted);}
+  .vid-card{
+    display:flex;flex-direction:column;text-align:left;cursor:pointer;
+    background:var(--card);border:2px solid var(--border);border-radius:var(--radius);
+    padding:14px;transition:box-shadow .15s,transform .15s;font-family:inherit;
+  }
+  .vid-card:hover,.vid-card:focus{box-shadow:0 10px 30px rgba(0,0,0,.1);transform:translateY(-4px);border-color:var(--green);}
+  .vid-thumb{
+    position:relative;display:block;border-radius:12px;overflow:hidden;
+    aspect-ratio:16/9;background:var(--green-light);margin-bottom:14px;
+  }
+  .vid-thumb img{width:100%;height:100%;object-fit:cover;}
+  .vid-thumb .play-badge{
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:rgba(13,59,102,.3);opacity:0;transition:opacity .15s;
+  }
+  .vid-card:hover .play-badge,.vid-card:focus .play-badge{opacity:1;}
+  .vid-thumb .play-badge span{
+    width:60px;height:60px;border-radius:50%;background:#fff;color:var(--green-dark);
+    display:grid;place-items:center;font-size:27px;padding-left:5px;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .vid-week{
+    display:inline-block;align-self:flex-start;background:var(--green);color:#fff;
+    font-size:15px;font-weight:800;padding:4px 14px;border-radius:999px;margin-bottom:8px;
+  }
+  .vid-name{font-size:19px;font-weight:700;color:var(--green-dark);}
+
+  /* 영상 모달 16:9 프레임 */
+  .video-frame{
+    position:relative;width:100%;aspect-ratio:16/9;background:#000;
+    border-radius:12px;overflow:hidden;margin-bottom:16px;
+  }
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+  /* ---------- 프로그램 (지자체/보건소 교육) ---------- */
+  .region-filter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px;}
+  .chip{
+    border:2px solid var(--border);background:#fff;color:var(--muted);
+    padding:10px 18px;border-radius:999px;font-size:17px;font-weight:700;cursor:pointer;
+  }
+  .chip.active,.chip:hover{background:var(--green);border-color:var(--green);color:#fff;}
+  .edu-card{display:flex;flex-direction:column;}
+  .edu-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .region-tag{
+    display:inline-block;background:var(--green-light);color:var(--green-dark);
+    font-size:15px;font-weight:800;padding:5px 12px;border-radius:8px;
+  }
+  .status{font-size:15px;font-weight:800;padding:5px 12px;border-radius:999px;flex:0 0 auto;}
+  .st-open{background:#e3f7e8;color:#1b8a3a;}
+  .st-soon{background:#fff3e0;color:#e65100;}
+  .st-closed{background:#f0f0f0;color:#888;}
+  .edu-card h3{font-size:22px;color:var(--green-dark);margin-bottom:10px;}
+  .edu-meta{list-style:none;margin:6px 0 16px;}
+  .edu-meta li{font-size:17px;color:var(--muted);padding:3px 0;}
+  .edu-meta li b{color:var(--text);}
+  .edu-card .btn{margin-top:auto;}
+  .btn-disabled{background:#d5d5d5 !important;color:#888 !important;cursor:not-allowed;}
+
+  /* ---------- 상품 결제 ---------- */
+  .qty{display:flex;align-items:center;gap:0;margin:6px 0 12px;justify-content:center;}
+  .qty button{
+    width:44px;height:44px;font-size:24px;font-weight:800;border:2px solid var(--border);
+    background:#fff;cursor:pointer;color:var(--green-dark);
+  }
+  .qty button:first-child{border-radius:10px 0 0 10px;}
+  .qty button:last-child{border-radius:0 10px 10px 0;}
+  .qty input{
+    width:60px;height:44px;text-align:center;font-size:20px;font-weight:700;
+    border:2px solid var(--border);border-left:none;border-right:none;
+  }
+  .cart-bar{
+    margin-top:36px;background:var(--green-light);border:2px solid var(--green);
+    border-radius:var(--radius);padding:22px 26px;display:flex;
+    align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .cart-bar .summary{font-size:20px;}
+  .cart-bar .summary b{color:var(--green-dark);font-size:26px;}
+
+  /* 장바구니 모달 */
+  .cart-items{list-style:none;margin-bottom:10px;}
+  .cart-row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);}
+  .cart-row .c-name{flex:1;font-size:19px;font-weight:700;color:var(--green-dark);}
+  .cart-row .c-price{min-width:96px;text-align:right;font-size:18px;font-weight:800;color:var(--orange);}
+  .cart-row .c-remove{background:none;border:none;font-size:24px;cursor:pointer;line-height:1;padding:4px;}
+  .cart-empty{text-align:center;color:var(--muted);font-size:19px;padding:34px 0;}
+
+  /* ---------- 모달 공통 ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:100;background:rgba(13,59,102,.55);
+    display:none;place-items:center;padding:24px;
+  }
+  .modal.open{display:grid;}
+  .modal-box{
+    background:#fff;border-radius:20px;width:100%;max-width:640px;
+    max-height:90vh;overflow:auto;padding:30px;position:relative;
+  }
+  .modal-box.wide{max-width:820px;}
+  .modal-close{
+    position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+    border:none;background:#eef2f6;font-size:24px;cursor:pointer;color:var(--green-dark);
+  }
+  .modal-box h3{font-size:26px;color:var(--green-dark);margin-bottom:18px;padding-right:40px;}
+
+  /* 결제 모달 */
+  .order-list{list-style:none;margin-bottom:16px;}
+  .order-list li{display:flex;justify-content:space-between;font-size:18px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .order-total{display:flex;justify-content:space-between;font-size:22px;font-weight:800;color:var(--green-dark);margin:16px 0 22px;}
+  .pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;}
+  .pay-methods label{
+    border:2px solid var(--border);border-radius:12px;padding:16px 8px;text-align:center;
+    font-size:17px;font-weight:700;cursor:pointer;
+  }
+  .pay-methods input{display:none;}
+  .pay-methods input:checked + span{color:var(--green-dark);}
+  .pay-methods label:has(input:checked){border-color:var(--green);background:var(--green-light);}
+  .pay-done{text-align:center;padding:20px 0;}
+  .pay-done .check{font-size:64px;}
+
+  /* ---------- 운동 동작 애니메이션 (자체 제작 자료 영상) ---------- */
+  .ex-stage{
+    height:340px;border-radius:16px;margin-bottom:20px;
+    background:linear-gradient(180deg,#eaf3fc 0%,#d3e6f7 100%);
+    display:grid;place-items:center;overflow:hidden;border:2px solid var(--border);
+  }
+  .ex-figure{height:320px;width:auto;}
+  .ex-figure .limb{fill:#1976d2;}
+  .ex-figure .torso{fill:#0d3b66;}
+  .ex-figure .head{fill:#ffd9a8;stroke:#e6b78a;stroke-width:2;}
+  .ex-figure .foot{fill:#0d3b66;}
+  .ex-figure .ground{stroke:#b9cde3;stroke-width:3;stroke-linecap:round;}
+  .ex-figure .chair{display:none;}
+  .ex-figure .band{fill:none;stroke:#2e9e5b;stroke-width:6;display:none;}
+
+  .ex-figure .arm-l,.ex-figure .arm-r,
+  .ex-figure .thigh-l,.ex-figure .thigh-r,
+  .ex-figure .shin-l,.ex-figure .shin-r,
+  .ex-figure .foot-l,.ex-figure .foot-r{transform-box:fill-box;transform-origin:center top;}
+  .ex-figure .figure{transform-box:fill-box;transform-origin:center bottom;}
+
+  /* 1) 앉았다 일어서기 (의자에 앉았다 일어서기) */
+  .ex-sit .chair{display:block;}
+  .ex-sit .figure{animation:figSit 3.6s ease-in-out infinite;}
+  .ex-sit .thigh-l,.ex-sit .thigh-r{animation:thighSit 3.6s ease-in-out infinite;}
+  .ex-sit .shin-l,.ex-sit .shin-r{animation:shinSit 3.6s ease-in-out infinite;}
+  .ex-sit .arm-l,.ex-sit .arm-r{animation:armSit 3.6s ease-in-out infinite;}
+  @keyframes figSit{0%,12%{transform:translateY(0)}45%,62%{transform:translateY(30px)}100%{transform:translateY(0)}}
+  @keyframes thighSit{0%,12%{transform:rotate(0)}45%,62%{transform:rotate(-72deg)}100%{transform:rotate(0)}}
+  @keyframes shinSit{0%,12%{transform:rotate(0)}45%,62%{transform:rotate(68deg)}100%{transform:rotate(0)}}
+  @keyframes armSit{0%,12%{transform:rotate(0)}45%,62%{transform:rotate(-82deg)}100%{transform:rotate(0)}}
+
+  /* 2) 한 발 서기 균형운동 */
+  .ex-balance .thigh-r{animation:balThigh 3.4s ease-in-out infinite;}
+  .ex-balance .shin-r{animation:balShin 3.4s ease-in-out infinite;}
+  .ex-balance .arm-l{animation:balArmL 3.4s ease-in-out infinite;}
+  .ex-balance .arm-r{animation:balArmR 3.4s ease-in-out infinite;}
+  @keyframes balThigh{0%,12%{transform:rotate(0)}42%,72%{transform:rotate(-42deg)}92%,100%{transform:rotate(0)}}
+  @keyframes balShin{0%,12%{transform:rotate(0)}42%,72%{transform:rotate(48deg)}92%,100%{transform:rotate(0)}}
+  @keyframes balArmL{0%,12%{transform:rotate(0)}42%,72%{transform:rotate(60deg)}92%,100%{transform:rotate(0)}}
+  @keyframes balArmR{0%,12%{transform:rotate(0)}42%,72%{transform:rotate(-60deg)}92%,100%{transform:rotate(0)}}
+
+  /* 3) 발뒤꿈치·발끝 걷기 */
+  .ex-heeltoe .figure{animation:walkDrift 2.2s ease-in-out infinite;}
+  .ex-heeltoe .thigh-l,.ex-heeltoe .arm-r{animation:swingA 1.1s ease-in-out infinite;}
+  .ex-heeltoe .thigh-r,.ex-heeltoe .arm-l{animation:swingB 1.1s ease-in-out infinite;}
+  @keyframes walkDrift{0%{transform:translateX(0)}50%{transform:translateX(20px)}100%{transform:translateX(0)}}
+  @keyframes swingA{0%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}100%{transform:rotate(20deg)}}
+  @keyframes swingB{0%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}100%{transform:rotate(-20deg)}}
+
+  /* 4) 앉아서 발목 돌리기 (든 발로 원 그리기) */
+  .ex-ankle .chair{display:block;}
+  .ex-ankle .figure{transform:translateY(30px);}
+  .ex-ankle .thigh-l,.ex-ankle .thigh-r{transform:rotate(-74deg);}
+  .ex-ankle .shin-l{transform:rotate(70deg);}
+  .ex-ankle .shin-r{transform:rotate(30deg);}
+  .ex-ankle .foot-r{animation:ankleCircle 2.4s ease-in-out infinite;}
+  @keyframes ankleCircle{
+    0%{transform:translate(0,0) rotate(0)}
+    25%{transform:translate(7px,-7px) rotate(16deg)}
+    50%{transform:translate(0,-13px) rotate(0)}
+    75%{transform:translate(-7px,-7px) rotate(-16deg)}
+    100%{transform:translate(0,0) rotate(0)}
+  }
+
+  /* 5) 탄력밴드 하체운동 (앉아서 다리 펴기) */
+  .ex-band .chair{display:block;}
+  .ex-band .band{display:block;}
+  .ex-band .figure{transform:translateY(30px);}
+  .ex-band .thigh-l,.ex-band .thigh-r{transform:rotate(-74deg);}
+  .ex-band .shin-l{transform:rotate(70deg);}
+  .ex-band .shin-r{animation:bandExt 2.8s ease-in-out infinite;}
+  @keyframes bandExt{0%,12%{transform:rotate(70deg)}50%{transform:rotate(4deg)}88%,100%{transform:rotate(70deg)}}
+
+  /* 6) 스트레칭 마무리 */
+  .ex-stretch .arm-l{transform:rotate(152deg);}
+  .ex-stretch .arm-r{transform:rotate(-152deg);}
+  .ex-stretch .figure{animation:sideBend 3.4s ease-in-out infinite;}
+  @keyframes sideBend{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+
+  /* ---------- 스트레칭 동작 시연 (자체 SVG 애니메이션) ---------- */
+  .st-figure{height:300px;width:auto;}
+  .st-figure .limb{fill:#1976d2;}
+  .st-figure .torso{fill:#0d3b66;}
+  .st-figure .head{fill:#ffd9a8;stroke:#e6b78a;stroke-width:2;}
+  .st-figure .foot{fill:#0d3b66;}
+  .st-figure .ground{stroke:#b9cde3;stroke-width:3;stroke-linecap:round;}
+  .st-figure .arrow{fill:none;stroke:#e53935;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9;}
+  .st-figure .s-head{transform-box:fill-box;transform-origin:center 92%;}
+  .st-figure .s-arml,.st-figure .s-armr,
+  .st-figure .s-legl,.st-figure .s-legr{transform-box:fill-box;transform-origin:center top;}
+  .st-figure .s-body{transform-box:fill-box;transform-origin:center bottom;}
+  .st-figure .sfig{transform-box:fill-box;transform-origin:center bottom;}
+  .st-figure .arrow{animation:stArrow 3s ease-in-out infinite;}
+  @keyframes stArrow{0%,100%{opacity:.25;}50%{opacity:.95;}}
+
+  .st-neckSide .s-head{animation:stNeckSide 3s ease-in-out infinite;}
+  @keyframes stNeckSide{0%,100%{transform:translateX(-13px) rotate(-20deg)}50%{transform:translateX(13px) rotate(20deg)}}
+  .st-neckFront .s-head{animation:stNeckFront 3s ease-in-out infinite;}
+  @keyframes stNeckFront{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .st-neckBack .s-head{animation:stNeckBack 3s ease-in-out infinite;}
+  @keyframes stNeckBack{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+  .st-shoulderRoll .s-arml{animation:stRollL 3s linear infinite;}
+  .st-shoulderRoll .s-armr{animation:stRollR 3s linear infinite;}
+  @keyframes stRollL{0%,100%{transform:rotate(0)}25%{transform:rotate(20deg)}75%{transform:rotate(-20deg)}}
+  @keyframes stRollR{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+  .st-armCross .s-armr{animation:stArmCross 3s ease-in-out infinite;}
+  @keyframes stArmCross{0%,100%{transform:rotate(0)}50%{transform:rotate(95deg)}}
+  .st-triceps .s-armr{animation:stTriceps 3s ease-in-out infinite;}
+  @keyframes stTriceps{0%,100%{transform:rotate(0)}50%{transform:rotate(-160deg)}}
+  .st-sideBend .s-body{animation:stSideBend 3s ease-in-out infinite;}
+  @keyframes stSideBend{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+  .st-twist .s-body{animation:stTwist 3s ease-in-out infinite;}
+  @keyframes stTwist{0%,100%{transform:rotate(0) scaleX(1)}50%{transform:rotate(6deg) scaleX(.82)}}
+  .st-backExt .s-body{animation:stBackExt 3s ease-in-out infinite;}
+  @keyframes stBackExt{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg) translateY(-4px)}}
+  .st-forwardBend .s-body{animation:stForward 3.2s ease-in-out infinite;}
+  @keyframes stForward{0%,100%{transform:rotate(0)}50%{transform:rotate(46deg)}}
+  .st-legLift .s-legr{animation:stLegLift 3s ease-in-out infinite;}
+  @keyframes stLegLift{0%,100%{transform:rotate(0)}50%{transform:rotate(-58deg)}}
+  /* 허벅지 앞: 무릎을 접어 발을 엉덩이 쪽으로(허벅지는 세운 채) */
+  .st-quad .s-legr{transform:rotate(6deg);}
+  .st-quad .s-shinr{animation:stQuadShin 3s ease-in-out infinite;}
+  @keyframes stQuadShin{0%,100%{transform:rotate(138deg)}50%{transform:rotate(156deg)}}
+  /* 오금: 한 발 앞으로 내밀고 발끝 들기 */
+  .st-forwardBend .s-legr{transform:rotate(-20deg);}
+  .st-forwardBend .s-footr{transform:rotate(-42deg);}
+  .st-lunge .s-legr{animation:stLunge 3.2s ease-in-out infinite;}
+  .st-lunge .s-body{animation:stLungeBody 3.2s ease-in-out infinite;}
+  @keyframes stLunge{0%,100%{transform:rotate(0)}50%{transform:rotate(28deg)}}
+  @keyframes stLungeBody{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+  .st-ankleCircle .s-legr{animation:stAnkle 2.6s ease-in-out infinite;}
+  @keyframes stAnkle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(0)}75%{transform:rotate(14deg)}}
+
+  /* 소품 & 앉은 자세 */
+  .st-figure .chair{fill:#9db8d6;}
+  .st-figure .chair-dark{fill:#8aa8cb;}
+  .st-figure .wall{fill:#d4dfeb;}
+  .st-figure .towel{fill:none;stroke:#f0a63c;stroke-width:6;stroke-linecap:round;}
+  .st-figure .limb-l{stroke:#1976d2;stroke-width:13;stroke-linecap:round;fill:none;}
+  .st-figure .foot-l{stroke:#0d3b66;stroke-width:9;stroke-linecap:round;fill:none;}
+  /* 서 있는 오른다리 무릎·발 관절 (허벅지 앞·오금 스트레칭용) */
+  .st-figure .s-shinr{transform-box:view-box;transform-origin:109px 190px;}
+  .st-figure .s-footr{transform-box:view-box;transform-origin:104px 224px;}
+  .st-figure .s-body2{transform-box:view-box;transform-origin:87px 151px;}
+  .st-figure .s-thigh{transform-box:view-box;transform-origin:86px 151px;}
+  .st-figure .s-shin{transform-box:view-box;transform-origin:138px 152px;}
+  .st-figure .s-foot{transform-box:view-box;transform-origin:134px 204px;}
+  .st-seatForward .s-body2,
+  .st-seatHamstring .s-body2{animation:stSeatForward 3.2s ease-in-out infinite;}
+  .st-seatHamstring .s-shin{transform:rotate(-72deg);}
+  @keyframes stSeatForward{0%,100%{transform:rotate(0)}50%{transform:rotate(32deg)}}
+  .st-seatTwist .s-body2{animation:stSeatTwist 3.2s ease-in-out infinite;}
+  @keyframes stSeatTwist{0%,100%{transform:rotate(0) scaleX(1)}50%{transform:rotate(-9deg) scaleX(.88)}}
+  .st-seatKneePull .s-thigh{animation:stSeatKneePull 3s ease-in-out infinite;}
+  @keyframes stSeatKneePull{0%,100%{transform:rotate(0)}50%{transform:rotate(-40deg)}}
+  .st-seatKneeExt .s-shin{animation:stSeatKneeExt 3s ease-in-out infinite;}
+  @keyframes stSeatKneeExt{0%,100%{transform:rotate(0)}50%{transform:rotate(-76deg)}}
+  .st-seatAnkle .s-foot{animation:stSeatAnkle 2.6s ease-in-out infinite;}
+  @keyframes stSeatAnkle{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(18deg)}}
+  .st-seatToes .s-foot{animation:stSeatToes 2s ease-in-out infinite;}
+  @keyframes stSeatToes{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+
+  /* 팔을 뻗는 동작 보정 (설명대로 팔이 뻗어지도록) */
+  .st-sideBend .s-arml{animation:stArmUp 3s ease-in-out infinite;}   /* 한 팔 머리 위로 */
+  @keyframes stArmUp{0%,100%{transform:rotate(158deg)}50%{transform:rotate(178deg)}}
+  .st-lunge .s-arml{transform:rotate(105deg);}                       /* 두 팔로 벽 짚기(벽은 왼쪽) */
+  .st-lunge .s-armr{transform:rotate(105deg);}
+  .st-quad .s-armr{transform:rotate(-72deg);}                        /* 한 손은 의자(오른쪽) 잡기 */
+  .st-quad .s-arml{animation:stQuadGrab 3s ease-in-out infinite;}    /* 다른 손은 발목 잡아 당기기 */
+  @keyframes stQuadGrab{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-14deg)}}
+  .st-seatForward .s-armr{animation:stReach 3.2s ease-in-out infinite;}   /* 발끝으로 팔 뻗기 */
+  .st-seatHamstring .s-armr{animation:stReach 3.2s ease-in-out infinite;}
+  @keyframes stReach{0%,100%{transform:rotate(6deg)}50%{transform:rotate(56deg)}}
+  .st-seatKneePull .s-armr{transform:rotate(30deg);}                 /* 무릎 감싸 당기기 */
+
+  /* 팔 교차: 뻗은 팔을 반대 팔로 감싸 당기기(양팔 사용) */
+  .st-armCross .s-arml{animation:stArmCrossSup 3s ease-in-out infinite;}
+  @keyframes stArmCrossSup{0%,100%{transform:rotate(0)}50%{transform:rotate(-70deg)}}
+  /* 팔 뒤(삼두): 반대 손으로 팔꿈치 눌러 주기(양팔 머리 위로) */
+  .st-triceps .s-arml{animation:stTricepsSup 3s ease-in-out infinite;}
+  @keyframes stTricepsSup{0%,100%{transform:rotate(0)}50%{transform:rotate(150deg)}}
+  /* 허리 펴기: 양손을 허리에 대기(팔꿈치 벌림) */
+  .st-backExt .s-arml{transform:rotate(18deg);}
+  .st-backExt .s-armr{transform:rotate(-18deg);}
+  /* 앉아 허리 비틀기: 뒤(등받이 방향)로 손 뻗어 잡기 */
+  .st-seatTwist .s-armr{animation:stSeatTwistArm 3.2s ease-in-out infinite;}
+  @keyframes stSeatTwistArm{0%,100%{transform:rotate(0)}50%{transform:rotate(85deg)}}
+
+  .st-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-bottom:12px;}
+  .st-col-fig .ex-stage{margin-bottom:0;}
+  .st-col-info{text-align:left;}
+  .st-muscle{margin-top:16px;background:var(--green-light);border-radius:14px;padding:16px 18px;}
+  .st-mus-title{font-size:18px;font-weight:800;color:var(--green-dark);margin:0 0 10px;}
+  .st-mus-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .st-mus-list li{font-size:16px;line-height:1.5;}
+  .st-mus-list b{display:block;color:var(--green-dark);font-size:17px;}
+  .st-mus-list span{color:var(--text);}
+  .bp-play{margin-top:10px;border:none;background:var(--green);color:#fff;border-radius:10px;
+    padding:9px 15px;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  .bp-play:hover{background:var(--green-dark);}
+
+  @media (prefers-reduced-motion: reduce){
+    .ex-figure *,.st-figure *{animation:none !important;}
+  }
+
+  /* 운동 정보 */
+  .ex-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .ex-badges span{font-size:16px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--green-light);color:var(--green-dark);}
+  .ex-steps{margin:0 0 4px 22px;}
+  .ex-steps li{font-size:18px;color:var(--text);padding:5px 0;}
+  .ex-muscle{margin-top:16px;padding:16px 18px;background:var(--green-light);border-radius:14px;}
+  .ex-muscle-title{font-size:18px;font-weight:800;color:var(--green-dark);margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+  .ex-muscle ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .ex-muscle li{font-size:17px;color:var(--text);line-height:1.5;}
+  .ex-muscle .m-name{display:inline-block;font-weight:800;color:var(--green-dark);}
+  .ex-muscle .m-use{color:var(--text);}
+  .ex-muscle .m-use b{color:var(--green-dark);}
+  .ex-note{font-size:15px;color:var(--muted);margin-top:14px;}
+
+  @media (max-width:900px){
+    /* --- 헤더: 햄버거 메뉴로 전환 --- */
+    .menu-btn{display:block;}
+    nav{
+      position:absolute;top:100%;left:0;right:0;
+      background:#fff;border-bottom:2px solid var(--border);
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+      display:none;max-height:80vh;overflow-y:auto;
+    }
+    nav.open{display:block;}
+    nav ul{flex-direction:column;gap:0;padding:8px 16px;}
+    nav a{padding:15px 10px;font-size:20px;border-radius:8px;}
+
+    /* --- 다단 레이아웃 → 1단 --- */
+    .hero-grid{grid-template-columns:1fr;gap:28px;}
+    .grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}
+    .finder,.consult{grid-template-columns:1fr;}
+    .body-explorer{grid-template-columns:1fr;}
+
+    /* --- 폰트·여백 축소 --- */
+    .hero{padding:44px 0;}
+    .hero h1{font-size:36px;}
+    .hero p{font-size:19px;}
+    section{padding:48px 0;}
+    .section-head{margin-bottom:32px;}
+    .section-head h2{font-size:30px;}
+  }
+
+  /* ================= 좁은 화면 (스마트폰) ================= */
+  @media (max-width:600px){
+    body{font-size:18px;}
+    .container{padding:0 16px;}
+    .header-inner{height:64px;}
+    .logo{font-size:20px;}
+    .logo .mark{width:34px;height:34px;font-size:19px;}
+
+    .hero h1{font-size:29px;}
+    .hero p{font-size:17px;}
+    .hero-actions{gap:10px;}
+    .hero-actions .btn{width:100%;text-align:center;}
+    .section-head h2{font-size:25px;}
+    .section-head p{font-size:17px;}
+
+    /* 카드/그리드 1단 */
+    .grid{gap:16px;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .st-layout{grid-template-columns:1fr;}
+    .pay-methods{grid-template-columns:1fr;}
+    .card{padding:20px;}
+
+    /* 프로그램 진행: 세로로 */
+    .prog{flex-direction:column;align-items:stretch;gap:14px;}
+    .prog .week{flex:0 0 auto;width:100%;height:auto;padding:12px;}
+
+    /* 보건소 목록 항목 세로 정렬 */
+    .center-item{flex-direction:column;align-items:flex-start;}
+    .dist{align-self:flex-start;}
+    .map-frame{height:280px;}
+
+    /* 전문가 카드 */
+    .expert{flex-direction:column;text-align:center;}
+
+    /* 모달 여백 */
+    .modal{padding:14px;}
+    .modal-box{padding:22px;}
+    .modal-box h3{font-size:22px;}
+
+    /* 플로팅 버튼 축소 */
+    .help-fab{right:14px;bottom:14px;padding:12px 18px;font-size:17px;}
+  }
+
+  /* 재활·복지센터 종류 필터 */
+  .type-filter{display:flex;flex-wrap:wrap;gap:8px;}
+  .type-filter .chip{padding:9px 16px;font-size:16px;}
+  .center-type{
+    display:inline-block;font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:6px;
+  }
+  .ct-rehab{background:#e3f2fd;color:#1565c0;}
+  .ct-welfare{background:#e8f5e9;color:#2e7d32;}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="container header-inner">
+    <a href="#exercise" class="logo"><span class="mark">안</span>안전지대로</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#exercise" onclick="closeMenu()">낙상예방운동</a></li>
+        <li><a href="#bodymap" onclick="closeMenu()">우리 몸 살펴보기</a></li>
+        <li><a href="#program" onclick="closeMenu()">프로그램</a></li>
+        <li><a href="#finder" onclick="closeMenu()">재활·복지센터</a></li>
+        <li><a href="#products" onclick="closeMenu()">상품</a></li>
+        <li><a href="#" onclick="closeMenu();openCart();return false;">장바구니</a></li>
+        <li><a href="#consult" onclick="closeMenu()">전문가 상담</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 낙상예방운동 ===== -->
+<section id="exercise">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">STEP 1</span>
+      <h2>낙상예방운동</h2>
+      <p>영상을 보며 따라 하세요. 균형감각과 하체 근력을 함께 키워요.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <button class="ex-thumb" style="background:#1565c0;" onclick="openExercise('sit')">🦵<span class="play-badge"><span>▶</span></span></button>
+        <span class="level lv-easy">초급 · 쉬움</span>
+        <h3>앉았다 일어서기</h3>
+        <p>의자를 잡고 천천히 일어서며 허벅지 근력을 강화합니다.</p>
+        <div class="ex-meta"><span>⏱ 5분</span><span>🔁 10회 × 2세트</span></div>
+        <span class="video-cta">▶ 운동 영상 보기</span>
+      </div>
+      <div class="card">
+        <button class="ex-thumb" style="background:#1e88e5;" onclick="openExercise('balance')">🧍<span class="play-badge"><span>▶</span></span></button>
+        <span class="level lv-mid">중급 · 보통</span>
+        <h3>한 발 서기 균형운동</h3>
+        <p>벽을 잡고 한 발로 서서 균형감각을 훈련합니다.</p>
+        <div class="ex-meta"><span>⏱ 6분</span><span>🔁 좌우 각 30초</span></div>
+        <span class="video-cta">▶ 운동 영상 보기</span>
+      </div>
+      <div class="card">
+        <button class="ex-thumb" style="background:#3949ab;" onclick="openExercise('heeltoe')">🚶<span class="play-badge"><span>▶</span></span></button>
+        <span class="level lv-mid">중급 · 보통</span>
+        <h3>발뒤꿈치·발끝 걷기</h3>
+        <p>일자로 걸으며 발목과 종아리 힘을 길러줍니다.</p>
+        <div class="ex-meta"><span>⏱ 7분</span><span>🔁 10걸음 × 3회</span></div>
+        <span class="video-cta">▶ 운동 영상 보기</span>
+      </div>
+      <div class="card">
+        <button class="ex-thumb" style="background:#0288d1;" onclick="openExercise('ankle')">🤸<span class="play-badge"><span>▶</span></span></button>
+        <span class="level lv-easy">초급 · 쉬움</span>
+        <h3>앉아서 발목 돌리기</h3>
+        <p>혈액순환을 돕고 발목 유연성을 높입니다.</p>
+        <div class="ex-meta"><span>⏱ 4분</span><span>🔁 좌우 각 20회</span></div>
+        <span class="video-cta">▶ 운동 영상 보기</span>
+      </div>
+      <div class="card">
+        <button class="ex-thumb" style="background:#0d3b66;" onclick="openExercise('band')">💪<span class="play-badge"><span>▶</span></span></button>
+        <span class="level lv-hard">고급 · 도전</span>
+        <h3>탄력밴드 하체운동</h3>
+        <p>밴드 저항으로 하체 근력을 본격적으로 강화합니다.</p>
+        <div class="ex-meta"><span>⏱ 8분</span><span>🔁 12회 × 3세트</span></div>
+        <span class="video-cta">▶ 운동 영상 보기</span>
+      </div>
+      <div class="card">
+        <button class="ex-thumb" style="background:#00838f;" onclick="openExercise('stretch')">🧘<span class="play-badge"><span>▶</span></span></button>
+        <span class="level lv-easy">초급 · 쉬움</span>
+        <h3>스트레칭 마무리</h3>
+        <p>운동 후 근육을 풀어 부상을 예방합니다.</p>
+        <div class="ex-meta"><span>⏱ 5분</span><span>🔁 동작당 15초</span></div>
+        <span class="video-cta">▶ 운동 영상 보기</span>
+      </div>
+    </div>
+
+    <!-- 주차별 참고 영상 (유튜브) -->
+    <div class="week-videos">
+      <div class="wv-head">
+        <h3>📺 주차별 따라하기 영상</h3>
+        <p>4주 과정으로 차근차근 따라 해 보세요. 아래 카드를 누르면 참고 영상이 재생됩니다.</p>
+      </div>
+      <div class="grid grid-4">
+        <button class="vid-card" onclick="openVideo('i34fG6TbzPA','1주차 낙상예방운동')">
+          <span class="vid-thumb"><img src="https://img.youtube.com/vi/i34fG6TbzPA/hqdefault.jpg" alt="1주차 낙상예방운동 영상" loading="lazy"><span class="play-badge"><span>▶</span></span></span>
+          <span class="vid-week">1주차</span>
+          <span class="vid-name">낙상예방운동 따라하기</span>
+        </button>
+        <button class="vid-card" onclick="openVideo('PAQ28AyuK9w','2주차 낙상예방운동')">
+          <span class="vid-thumb"><img src="https://img.youtube.com/vi/PAQ28AyuK9w/hqdefault.jpg" alt="2주차 낙상예방운동 영상" loading="lazy"><span class="play-badge"><span>▶</span></span></span>
+          <span class="vid-week">2주차</span>
+          <span class="vid-name">낙상예방운동 따라하기</span>
+        </button>
+        <button class="vid-card" onclick="openVideo('WynTa23QaNo','3주차 낙상예방운동')">
+          <span class="vid-thumb"><img src="https://img.youtube.com/vi/WynTa23QaNo/hqdefault.jpg" alt="3주차 낙상예방운동 영상" loading="lazy"><span class="play-badge"><span>▶</span></span></span>
+          <span class="vid-week">3주차</span>
+          <span class="vid-name">낙상예방운동 따라하기</span>
+        </button>
+        <button class="vid-card" onclick="openVideo('jYKunkUuy9I','4주차 낙상예방운동')">
+          <span class="vid-thumb"><img src="https://img.youtube.com/vi/jYKunkUuy9I/hqdefault.jpg" alt="4주차 낙상예방운동 영상" loading="lazy"><span class="play-badge"><span>▶</span></span></span>
+          <span class="vid-week">4주차</span>
+          <span class="vid-name">낙상예방운동 따라하기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 부위별 사람 모형 ===== -->
+<section id="bodymap">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">우리 몸 살펴보기</span>
+      <h2>부위별로 알아보는 스트레칭</h2>
+      <p>사람 그림의 부위를 눌러 보세요. 그 부위의 <b>근육이 쓰이는 방법</b>, <b>왜 단련해야 하는지</b>, 그리고 <b>어떤 운동</b>을 하면 좋은지 자세히 알려드립니다.</p>
+    </div>
+
+    <div class="body-explorer">
+      <!-- 왼쪽: 사람 모형 -->
+      <div class="body-left">
+        <svg class="body-fig" viewBox="0 0 300 545" role="img" aria-label="부위를 선택할 수 있는 사람 모형">
+          <!-- 머리·목·얼굴 (선택 불가) -->
+          <circle class="bp-static" cx="150" cy="48" r="32"/>
+          <circle class="bp-face" cx="140" cy="45" r="3"/>
+          <circle class="bp-face" cx="160" cy="45" r="3"/>
+          <path class="bp-smile" d="M140 58 Q150 66 160 58"/>
+          <!-- 목 -->
+          <g class="bp-region" data-part="neck" role="button" tabindex="0" aria-label="목 선택"
+             onclick="selectPart('neck')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('neck');}">
+            <rect x="136" y="74" width="28" height="22" rx="9"/>
+          </g>
+
+          <!-- 어깨·팔 -->
+          <g class="bp-region" data-part="shoulder" role="button" tabindex="0" aria-label="어깨·팔 선택"
+             onclick="selectPart('shoulder')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('shoulder');}">
+            <rect x="100" y="90" width="100" height="28" rx="14"/>
+            <rect x="82" y="112" width="26" height="118" rx="13"/>
+            <rect x="192" y="112" width="26" height="118" rx="13"/>
+            <circle cx="95" cy="236" r="12"/>
+            <circle cx="205" cy="236" r="12"/>
+          </g>
+          <!-- 코어·몸통 -->
+          <g class="bp-region" data-part="core" role="button" tabindex="0" aria-label="코어·몸통 선택"
+             onclick="selectPart('core')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('core');}">
+            <rect x="106" y="114" width="88" height="104" rx="18"/>
+          </g>
+          <!-- 엉덩이 -->
+          <g class="bp-region" data-part="hip" role="button" tabindex="0" aria-label="엉덩이 선택"
+             onclick="selectPart('hip')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('hip');}">
+            <rect x="102" y="216" width="96" height="56" rx="22"/>
+          </g>
+          <!-- 허벅지 -->
+          <g class="bp-region" data-part="thigh" role="button" tabindex="0" aria-label="허벅지 선택"
+             onclick="selectPart('thigh')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('thigh');}">
+            <rect x="108" y="270" width="36" height="104" rx="17"/>
+            <rect x="156" y="270" width="36" height="104" rx="17"/>
+          </g>
+          <!-- 무릎 -->
+          <g class="bp-region" data-part="knee" role="button" tabindex="0" aria-label="무릎 선택"
+             onclick="selectPart('knee')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('knee');}">
+            <rect x="110" y="372" width="32" height="28" rx="13"/>
+            <rect x="158" y="372" width="32" height="28" rx="13"/>
+          </g>
+          <!-- 종아리 -->
+          <g class="bp-region" data-part="calf" role="button" tabindex="0" aria-label="종아리 선택"
+             onclick="selectPart('calf')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('calf');}">
+            <rect x="112" y="398" width="28" height="104" rx="14"/>
+            <rect x="160" y="398" width="28" height="104" rx="14"/>
+          </g>
+          <!-- 발목·발 -->
+          <g class="bp-region" data-part="ankle" role="button" tabindex="0" aria-label="발목·발 선택"
+             onclick="selectPart('ankle')" onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPart('ankle');}">
+            <rect x="104" y="500" width="44" height="24" rx="12"/>
+            <rect x="152" y="500" width="44" height="24" rx="12"/>
+          </g>
+
+          <!-- 근육 결 힌트 (장식, 클릭 통과) -->
+          <g class="bp-hint">
+            <line x1="150" y1="126" x2="150" y2="208"/>
+            <line x1="124" y1="150" x2="176" y2="150"/>
+            <line x1="124" y1="172" x2="176" y2="172"/>
+            <line x1="124" y1="194" x2="176" y2="194"/>
+            <line x1="95" y1="128" x2="95" y2="222"/>
+            <line x1="205" y1="128" x2="205" y2="222"/>
+            <line x1="126" y1="286" x2="126" y2="360"/>
+            <line x1="174" y1="286" x2="174" y2="360"/>
+            <line x1="126" y1="414" x2="126" y2="490"/>
+            <line x1="174" y1="414" x2="174" y2="490"/>
+          </g>
+
+          <!-- 부위 라벨 (장식, 클릭 통과) -->
+          <g class="bp-label">
+            <text x="182" y="90" text-anchor="start">목</text>
+            <text x="150" y="109" text-anchor="middle">어깨·팔</text>
+            <text x="150" y="170" text-anchor="middle">코어</text>
+            <text x="150" y="248" text-anchor="middle">엉덩이</text>
+            <text x="150" y="326" text-anchor="middle">허벅지</text>
+            <text x="150" y="391" text-anchor="middle">무릎</text>
+            <text x="150" y="454" text-anchor="middle">종아리</text>
+            <text x="150" y="516" text-anchor="middle">발목·발</text>
+          </g>
+        </svg>
+        <p class="body-hint">👆 그림의 부위 또는 아래 버튼을 누르세요</p>
+        <div class="bp-chips" id="bpChips">
+          <button class="bp-chip" data-part="neck" onclick="selectPart('neck')">목</button>
+          <button class="bp-chip" data-part="shoulder" onclick="selectPart('shoulder')">어깨·팔</button>
+          <button class="bp-chip" data-part="core" onclick="selectPart('core')">코어·몸통</button>
+          <button class="bp-chip" data-part="hip" onclick="selectPart('hip')">엉덩이</button>
+          <button class="bp-chip" data-part="thigh" onclick="selectPart('thigh')">허벅지</button>
+          <button class="bp-chip" data-part="knee" onclick="selectPart('knee')">무릎</button>
+          <button class="bp-chip" data-part="calf" onclick="selectPart('calf')">종아리</button>
+          <button class="bp-chip" data-part="ankle" onclick="selectPart('ankle')">발목·발</button>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 부위별 설명 패널 -->
+      <div class="body-panel" id="bpPanel">
+        <div class="bp-empty">
+          <span class="big">🧍</span>
+          <p>왼쪽 사람 그림에서 <b>부위</b>를 눌러 보세요.<br>그 부위의 <b>근육이 쓰이는 방법 · 단련해야 하는 이유 · 관련 운동</b>을 자세히 알려드려요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 프로그램 ===== -->
+<section id="program">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">STEP 2</span>
+      <h2>재활 및 부상예방교육 프로그램</h2>
+      <p>보건소·노인복지관·건강보험공단·재활병원에서 실제 운영 중인 재활·낙상(부상)예방 프로그램을 권역별로 확인하세요.</p>
+    </div>
+
+    <div class="region-filter" id="regionFilter">
+      <button class="chip active" data-region="전체" onclick="filterPrograms('전체',this)">전체</button>
+      <button class="chip" data-region="수도권" onclick="filterPrograms('수도권',this)">수도권</button>
+      <button class="chip" data-region="강원권" onclick="filterPrograms('강원권',this)">강원권</button>
+      <button class="chip" data-region="충청권" onclick="filterPrograms('충청권',this)">충청권</button>
+      <button class="chip" data-region="호남권" onclick="filterPrograms('호남권',this)">호남권</button>
+      <button class="chip" data-region="영남권" onclick="filterPrograms('영남권',this)">영남권</button>
+      <button class="chip" data-region="제주권" onclick="filterPrograms('제주권',this)">제주권</button>
+    </div>
+
+    <div class="grid grid-3" id="programGrid">
+      <div class="card edu-card" data-region="수도권">
+        <div class="edu-top"><span class="region-tag">경기 수원시</span><span class="status st-open">모집중</span></div>
+        <h3>어르신 근력·균형운동 완성 &lsquo;어운완&rsquo;</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>수원시 영통구보건소</b> (한국건강증진개발원 프로그램)</li>
+          <li>📅 매주 화·목 10:00 · 12주 과정</li>
+          <li>👥 만 65세 이상 · 20명 (근감소·낙상 예방)</li>
+          <li>💳 무료 (탄력밴드·아령 제공)</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('어운완','https://www.khepi.or.kr')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="수도권">
+        <div class="edu-top"><span class="region-tag">서울 동작구</span><span class="status st-open">모집중</span></div>
+        <h3>건강백세 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>국민건강보험공단 동작지사</b> · 사당어르신종합복지관</li>
+          <li>📅 주 2~3회 · 회당 60분 (총 40회)</li>
+          <li>👥 만 65세 이상 · 25명 (낙상예방 체조 포함)</li>
+          <li>💳 무료 (건강측정·낙상예방 교육 병행)</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('건강백세 운동교실','https://www.sadangeorsin.or.kr')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="수도권">
+        <div class="edu-top"><span class="region-tag">서울 관악구</span><span class="status st-open">모집중</span></div>
+        <h3>낙상예방 타이치 교실 [기능회복]</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>관악노인종합복지관</b></li>
+          <li>📅 매주 수 14:00 · 10주 (타이치 운동)</li>
+          <li>👥 낙상 고위험 어르신 · 15명</li>
+          <li>💳 무료 (기능회복 운영사업)</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('낙상예방 타이치 교실','https://www.noinjigi.org/notice/5784')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="수도권">
+        <div class="edu-top"><span class="region-tag">경기 성남시</span><span class="status st-open">상시운영</span></div>
+        <h3>노인재활운동 프로그램</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>분당서울대학교병원 재활의학과</b></li>
+          <li>📅 진료 후 개인별 운동 처방 (외래 재활)</li>
+          <li>👥 재활이 필요한 어르신 (진료·의뢰)</li>
+          <li>💳 건강보험 적용</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('노인재활운동 프로그램','https://www.snubh.org/dh/main/index.do?DP_CD=RH&MENU_ID=006031')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="수도권">
+        <div class="edu-top"><span class="region-tag">경기 광명시</span><span class="status st-open">모집중</span></div>
+        <h3>노인건강증진센터 재활·낙상예방 교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>광명시보건소</b> 노인건강증진센터</li>
+          <li>📅 근력순환·균형근력·인지재활 (제3기)</li>
+          <li>👥 만 60세 이상 · 20명</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('노인건강증진센터 재활·낙상예방 교실','https://www.joongang.tv/news/articleView.html?idxno=230852')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="수도권">
+        <div class="edu-top"><span class="region-tag">경기 평택시</span><span class="status st-soon">접수예정</span></div>
+        <h3>시니어 낙상예방 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>평택시 안중보건지소</b></li>
+          <li>📅 근력·균형 운동 (허약·낙상 고위험군)</li>
+          <li>👥 만 65세 이상 근력저하자 · 15명</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('시니어 낙상예방 운동교실','https://www.ggpyeonghwa.com/568304')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="강원권">
+        <div class="edu-top"><span class="region-tag">강원 원주시</span><span class="status st-open">모집중</span></div>
+        <h3>활력 백세 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>서원주건강생활지원센터</b></li>
+          <li>📅 주 2회 (신체기능 향상 과정)</li>
+          <li>👥 지역 어르신 · 20명 (만성질환·낙상 예방)</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('활력 백세 운동교실','https://www.dkitnews.com/479806')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="충청권">
+        <div class="edu-top"><span class="region-tag">충북 청주시</span><span class="status st-open">모집중</span></div>
+        <h3>찾아가는 낙상예방 건강관리</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>청주시보건소</b></li>
+          <li>📅 방문 건강관리 · 낙상예방 상담·운동 지도</li>
+          <li>👥 재가 어르신 (방문 대상)</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('찾아가는 낙상예방 건강관리','https://www.ccdn.co.kr/news/articleView.html?idxno=1083415')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="호남권">
+        <div class="edu-top"><span class="region-tag">전남 강진군</span><span class="status st-open">모집중</span></div>
+        <h3>별빛 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>강진군보건소</b></li>
+          <li>📅 주 2회 (근력·균형 운동)</li>
+          <li>👥 지역 어르신 · 20명</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('별빛 운동교실','https://www.sisadn.com/9547')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="영남권">
+        <div class="edu-top"><span class="region-tag">경북 청도군</span><span class="status st-open">모집중</span></div>
+        <h3>균형감각 UP! 낙상예방 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>청도군보건소</b></li>
+          <li>📅 매주 · 근력·균형 운동</li>
+          <li>👥 만 65세 이상 · 20명</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('균형감각 UP! 낙상예방 운동교실','https://www.koreatimenews.com/news/article.html?no=1170808')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="영남권">
+        <div class="edu-top"><span class="region-tag">경북 김천시</span><span class="status st-open">모집중</span></div>
+        <h3>건강백세 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>국민건강보험공단 김천지사</b></li>
+          <li>📅 주 2~3회 · 회당 60분</li>
+          <li>👥 만 65세 이상 · 25명 (낙상·치매예방 교육 포함)</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('건강백세 운동교실','https://www.gc.go.kr')">홈페이지 바로가기</button>
+      </div>
+
+      <div class="card edu-card" data-region="제주권">
+        <div class="edu-top"><span class="region-tag">제주 제주시</span><span class="status st-open">모집중</span></div>
+        <h3>건강백세 운동교실</h3>
+        <ul class="edu-meta">
+          <li>🏢 주관: <b>국민건강보험공단 제주지사</b> 연계 (경로당·복지관)</li>
+          <li>📅 주 2회 (낙상예방 체조·근력 운동)</li>
+          <li>👥 만 65세 이상 · 20명</li>
+          <li>💳 무료</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="applyProgram('건강백세 운동교실','https://www.nhis.or.kr')">홈페이지 바로가기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 재활 및 복지센터 찾기 ===== -->
+<section id="finder">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">STEP 3</span>
+      <h2>재활 및 복지센터 찾기</h2>
+      <p>가까운 재활센터에서 회복 치료를, 복지센터(노인복지관)에서 건강·여가 프로그램을 이어가세요.</p>
+    </div>
+    <div class="finder">
+      <div class="finder-panel">
+        <div class="field">
+          <label>센터 종류</label>
+          <div class="type-filter" id="typeFilter">
+            <button class="chip active" data-type="전체" onclick="filterCenters('전체',this)">전체</button>
+            <button class="chip" data-type="재활" onclick="filterCenters('재활',this)">🏥 재활센터</button>
+            <button class="chip" data-type="복지" onclick="filterCenters('복지',this)">🏢 복지센터</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="centerRegion">지역(시/도)</label>
+          <select id="centerRegion" onchange="renderCenterList()">
+            <option value="전체">전체 지역</option>
+          </select>
+        </div>
+        <button class="btn btn-white" style="width:100%;border:2px solid var(--green-dark);color:var(--green-dark);" onclick="findNearbyByGPS()">🛰️ 현재 위치(GPS)로 내 주변 찾기</button>
+        <p class="gps-note" id="finderGpsMsg">위치 권한을 허용하면 지금 계신 곳 주변의 재활·복지센터를 지도에서 바로 찾아드립니다.</p>
+      </div>
+      <div>
+        <ul class="center-list" id="centerList"></ul>
+      </div>
+      <div class="map-wrap">
+        <iframe id="mapFrame" class="map-frame" title="센터 위치 지도" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?width=100%25&height=320&hl=ko&q=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD&t=&z=6&ie=UTF8&iwloc=B&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 상품 ===== -->
+<section id="products">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">STEP 4</span>
+      <h2>상품</h2>
+      <p>안전한 운동과 생활을 돕는 낙상예방 용품을 바로 구매하세요.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card">
+        <div class="prod-media">🧦</div>
+        <span class="star">★★★★★</span>
+        <h3 style="font-size:21px">미끄럼방지 양말</h3>
+        <div class="price"><small>12,000원</small>8,900원</div>
+        <div class="qty">
+          <button onclick="changeQty(0,-1)">−</button>
+          <input id="qty0" type="text" value="1" readonly>
+          <button onclick="changeQty(0,1)">＋</button>
+        </div>
+        <button class="btn btn-primary" style="width:100%;font-size:18px;" onclick="addToCart(0)">담기</button>
+      </div>
+      <div class="card">
+        <div class="prod-media">🦯</div>
+        <span class="star">★★★★☆</span>
+        <h3 style="font-size:21px">4발 지지 지팡이</h3>
+        <div class="price">29,000원</div>
+        <div class="qty">
+          <button onclick="changeQty(1,-1)">−</button>
+          <input id="qty1" type="text" value="1" readonly>
+          <button onclick="changeQty(1,1)">＋</button>
+        </div>
+        <button class="btn btn-primary" style="width:100%;font-size:18px;" onclick="addToCart(1)">담기</button>
+      </div>
+      <div class="card">
+        <div class="prod-media">🟢</div>
+        <span class="star">★★★★★</span>
+        <h3 style="font-size:21px">운동용 탄력밴드</h3>
+        <div class="price">15,000원</div>
+        <div class="qty">
+          <button onclick="changeQty(2,-1)">−</button>
+          <input id="qty2" type="text" value="1" readonly>
+          <button onclick="changeQty(2,1)">＋</button>
+        </div>
+        <button class="btn btn-primary" style="width:100%;font-size:18px;" onclick="addToCart(2)">담기</button>
+      </div>
+      <div class="card">
+        <div class="prod-media">🛁</div>
+        <span class="star">★★★★☆</span>
+        <h3 style="font-size:21px">욕실 안전 손잡이</h3>
+        <div class="price"><small>25,000원</small>19,900원</div>
+        <div class="qty">
+          <button onclick="changeQty(3,-1)">−</button>
+          <input id="qty3" type="text" value="1" readonly>
+          <button onclick="changeQty(3,1)">＋</button>
+        </div>
+        <button class="btn btn-primary" style="width:100%;font-size:18px;" onclick="addToCart(3)">담기</button>
+      </div>
+    </div>
+
+    <div class="cart-bar">
+      <div class="summary">🛒 장바구니 <b id="cartCount">0</b>개 · 합계 <b id="cartTotal">0원</b></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-white" style="border:2px solid var(--green);color:var(--green-dark);" onclick="openCart()">🛒 장바구니 보기</button>
+        <button class="btn btn-primary" onclick="openPayment()">결제하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 전문가 상담 ===== -->
+<section id="consult">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">STEP 5</span>
+      <h2>전문가 상담</h2>
+      <p>물리치료사·운동처방사에게 1:1 맞춤 상담을 받아보세요.</p>
+    </div>
+    <div class="consult">
+      <div>
+        <div class="expert" style="margin-bottom:20px;">
+          <div class="avatar">👩‍⚕️</div>
+          <div>
+            <h4>김하늘 물리치료사</h4>
+            <div class="role">낙상예방 재활 12년 경력</div>
+            <span class="badge">✔ 상담 가능</span>
+          </div>
+        </div>
+        <div class="expert" style="margin-bottom:20px;">
+          <div class="avatar">🧑‍⚕️</div>
+          <div>
+            <h4>박준영 운동처방사</h4>
+            <div class="role">시니어 맞춤 운동 설계 전문</div>
+            <span class="badge">✔ 상담 가능</span>
+          </div>
+        </div>
+        <div class="expert">
+          <div class="avatar">👨‍⚕️</div>
+          <div>
+            <h4>이서준 노인건강 코치</h4>
+            <div class="role">생활 습관·영양 상담</div>
+            <span class="badge" style="background:#ffe0e0;color:#c62828;">예약 마감</span>
+          </div>
+        </div>
+      </div>
+      <div class="consult-form">
+        <h3 style="font-size:23px;color:var(--green-dark);margin-bottom:16px;">상담 신청하기</h3>
+        <div class="field">
+          <label for="name">성함</label>
+          <input id="name" type="text" placeholder="성함을 입력하세요">
+        </div>
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input id="phone" type="tel" placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <label for="msg">상담 내용</label>
+          <textarea id="msg" placeholder="궁금하신 점이나 불편한 증상을 편하게 적어주세요."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%">상담 신청하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 운동 영상(동작 시연) 모달 ===== -->
+<div class="modal" id="exModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeExercise()">✕</button>
+    <h3 id="exTitle">운동 영상</h3>
+    <div class="ex-stage" id="exStage"></div>
+    <div class="ex-badges" id="exBadges"></div>
+    <ol class="ex-steps" id="exSteps"></ol>
+    <div class="ex-muscle" id="exMuscle"></div>
+    <p class="ex-note">※ 화면 속 동작을 천천히 따라 하세요. 통증이 느껴지면 즉시 멈추고 전문가와 상담하세요.</p>
+  </div>
+</div>
+
+<!-- ===== 스트레칭 영상(동작 시연) 모달 ===== -->
+<div class="modal" id="stretchModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeStretch()">✕</button>
+    <h3 id="stTitle">스트레칭 영상</h3>
+    <div class="st-layout">
+      <div class="st-col-fig"><div class="ex-stage" id="stStage"></div></div>
+      <div class="st-col-info">
+        <div class="ex-badges" id="stBadges"></div>
+        <p class="ex-note" id="stHow"></p>
+        <div class="st-muscle" id="stMuscle"></div>
+      </div>
+    </div>
+    <p class="ex-note">※ 반동 없이 천천히, 숨을 내쉬며 늘리세요. 통증·어지럼이 있으면 즉시 멈추고 전문가와 상담하세요.</p>
+  </div>
+</div>
+
+<!-- ===== 주차별 참고 영상 모달 ===== -->
+<div class="modal" id="videoModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeVideo()">✕</button>
+    <h3 id="videoTitle">참고 영상</h3>
+    <div class="video-frame" id="videoFrame"></div>
+    <p class="ex-note">※ 유튜브 참고 영상입니다. 통증이 느껴지면 즉시 멈추고 전문가와 상담하세요.</p>
+  </div>
+</div>
+
+<!-- ===== 장바구니 모달 ===== -->
+<div class="modal" id="cartModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+    <h3>🛒 장바구니</h3>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="order-total"><span>총 합계</span><span id="cartModalTotal">0원</span></div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn btn-white" style="flex:1;border:2px solid var(--green);color:var(--green-dark);" onclick="closeModal('cartModal')">계속 쇼핑</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="checkoutFromCart()">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 결제 모달 ===== -->
+<div class="modal" id="payModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('payModal')">✕</button>
+    <div id="payStep1">
+      <h3>💳 결제하기</h3>
+      <ul class="order-list" id="orderList"></ul>
+      <div class="order-total"><span>총 결제금액</span><span id="payTotal">0원</span></div>
+      <div class="field"><label>결제 수단</label></div>
+      <div class="pay-methods">
+        <label><input type="radio" name="pay" value="카드" checked><span>💳 신용/체크카드</span></label>
+        <label><input type="radio" name="pay" value="계좌이체"><span>🏦 계좌이체</span></label>
+        <label><input type="radio" name="pay" value="간편결제"><span>📱 간편결제</span></label>
+      </div>
+      <div class="field">
+        <label for="buyer">받는 분 성함</label>
+        <input id="buyer" type="text" placeholder="성함을 입력하세요">
+      </div>
+      <div class="field">
+        <label for="addr">배송지 주소</label>
+        <input id="addr" type="text" placeholder="주소를 입력하세요">
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="doPay()">결제 완료하기</button>
+    </div>
+    <div id="payStep2" style="display:none;">
+      <div class="pay-done">
+        <div class="check">✅</div>
+        <h3 style="justify-content:center;padding:0;">결제가 완료되었습니다!</h3>
+        <p style="font-size:19px;color:var(--muted);margin-top:10px;" id="payDoneMsg"></p>
+        <button class="btn btn-primary" style="margin-top:24px;" onclick="closeModal('payModal')">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="logo"><span class="mark">안</span>안전지대로</div>
+    <p>시니어 낙상사고 예방 운동 웹 서비스 · 프로토타입</p>
+    <p style="margin-top:6px;">© 2026 안전지대로. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="help-fab" onclick="alert('도움이 필요하시면 1588-0000 으로 전화 주세요.')">📞 도움 요청</button>
+
+<script>
+  /* ===== 모바일 햄버거 메뉴 ===== */
+  function toggleMenu(){
+    var nav = document.getElementById('nav');
+    var btn = document.getElementById('menuBtn');
+    var open = nav.classList.toggle('open');
+    btn.textContent = open ? '✕' : '☰';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  function closeMenu(){
+    var nav = document.getElementById('nav');
+    var btn = document.getElementById('menuBtn');
+    nav.classList.remove('open');
+    btn.textContent = '☰';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', '메뉴 열기');
+  }
+
+  /* ===== 운동 동작 시연(자체 제작 애니메이션 영상) ===== */
+  function figureSVG(cls){
+    return ''+
+    '<svg class="ex-figure '+cls+'" viewBox="0 0 260 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="낙상예방 운동 동작 시연">'+
+      '<line class="ground" x1="24" y1="250" x2="236" y2="250"/>'+
+      '<g class="chair">'+
+        '<rect x="102" y="184" width="88" height="12" rx="4" fill="#9db8d6"/>'+
+        '<rect x="100" y="112" width="12" height="80" rx="4" fill="#9db8d6"/>'+
+        '<rect x="106" y="196" width="9" height="54" rx="3" fill="#8aa8cb"/>'+
+        '<rect x="178" y="196" width="9" height="54" rx="3" fill="#8aa8cb"/>'+
+      '</g>'+
+      '<g class="figure">'+
+        '<g class="leg-r"><g class="thigh-r"><rect class="limb" x="131" y="150" width="12" height="46" rx="6"/>'+
+          '<g class="shin-r"><rect class="limb" x="131" y="194" width="12" height="46" rx="6"/>'+
+            '<g class="foot-r"><rect class="foot" x="125" y="236" width="26" height="10" rx="4"/><path class="band" d="M126 250 q12 13 24 0"/></g></g></g></g>'+
+        '<g class="leg-l"><g class="thigh-l"><rect class="limb" x="117" y="150" width="12" height="46" rx="6"/>'+
+          '<g class="shin-l"><rect class="limb" x="117" y="194" width="12" height="46" rx="6"/>'+
+            '<g class="foot-l"><rect class="foot" x="109" y="236" width="26" height="10" rx="4"/></g></g></g></g>'+
+        '<rect class="torso" x="121" y="86" width="18" height="68" rx="9"/>'+
+        '<g class="arm-r"><rect class="limb" x="135" y="90" width="10" height="50" rx="5"/></g>'+
+        '<g class="arm-l"><rect class="limb" x="115" y="90" width="10" height="50" rx="5"/></g>'+
+        '<circle class="head" cx="130" cy="66" r="18"/>'+
+      '</g>'+
+    '</svg>';
+  }
+  /* ===== 스트레칭 동작 시연 SVG (앉은 자세·소품 지원) ===== */
+  function stretchSVG(anim, pose, props){
+    props = props || [];
+    var has = function(x){ return props.indexOf(x) >= 0; };
+    var body;
+    if(pose === 'sit'){
+      var ground = '<line class="ground" x1="20" y1="214" x2="180" y2="214"/>';
+      var chair =
+        '<rect class="chair" x="58" y="150" width="66" height="9" rx="3"/>'+
+        '<rect class="chair" x="58" y="92" width="9" height="62" rx="3"/>'+
+        '<rect class="chair-dark" x="116" y="159" width="8" height="55" rx="2"/>'+
+        '<rect class="chair-dark" x="60" y="159" width="8" height="55" rx="2"/>';
+      var towel = has('towel') ? '<path class="towel" d="M160 205 q14 -34 -4 -66"/>' : '';
+      /* figure-4: 한쪽 발목을 반대 무릎 위에 올린 꼰 다리 */
+      var cross = has('cross') ?
+        '<g class="s-cross">'+
+          '<line class="limb-l" x1="90" y1="149" x2="112" y2="112"/>'+  /* 꼰 허벅지: 엉덩이→들린 무릎 */
+          '<line class="limb-l" x1="112" y1="112" x2="133" y2="150"/>'+ /* 꼰 정강이: 무릎→반대 무릎 위 발목 */
+          '<line class="foot-l" x1="133" y1="150" x2="143" y2="161"/>'+ /* 걸친 발 */
+        '</g>' : '';
+      body = ground + chair +
+        '<g class="s-thigh"><rect class="limb" x="86" y="145" width="52" height="12" rx="6"/>'+
+          '<g class="s-shin"><rect class="limb" x="132" y="150" width="12" height="54" rx="6"/>'+
+            '<g class="s-foot"><rect class="foot" x="132" y="200" width="28" height="9" rx="4"/></g>'+
+          '</g>'+
+        '</g>'+ cross +
+        '<g class="s-body2">'+
+          '<rect class="torso" x="80" y="88" width="14" height="64" rx="7"/>'+
+          '<g class="s-armr"><rect class="limb" x="88" y="96" width="8" height="46" rx="4"/></g>'+
+          '<circle class="head" cx="87" cy="72" r="15"/>'+
+        '</g>' + towel;
+    } else {
+      var g2 = '<line class="ground" x1="20" y1="230" x2="180" y2="230"/>';
+      var wall = has('wall') ? '<rect class="wall" x="16" y="44" width="14" height="184" rx="3"/>' : '';
+      var support = has('support') ?
+        '<rect class="chair" x="150" y="152" width="42" height="9" rx="3"/>'+
+        '<rect class="chair" x="150" y="104" width="8" height="57" rx="3"/>'+
+        '<rect class="chair-dark" x="152" y="161" width="7" height="55" rx="2"/>'+
+        '<rect class="chair-dark" x="184" y="161" width="7" height="55" rx="2"/>' : '';
+      body = g2 + wall + support +
+        '<g class="sfig">'+
+          '<g class="s-legr"><rect class="limb" x="103" y="150" width="12" height="44" rx="6"/>'+
+            '<g class="s-shinr"><rect class="limb" x="103" y="186" width="12" height="44" rx="6"/>'+
+              '<g class="s-footr"><rect class="foot" x="99" y="222" width="28" height="9" rx="4"/></g>'+
+            '</g>'+
+          '</g>'+
+          '<g class="s-legl"><rect class="limb" x="85" y="150" width="12" height="76" rx="6"/><rect class="foot" x="73" y="222" width="28" height="9" rx="4"/></g>'+
+          '<g class="s-body">'+
+            '<rect class="torso" x="90" y="72" width="20" height="82" rx="10"/>'+
+            '<g class="s-armr"><rect class="limb" x="112" y="76" width="10" height="60" rx="5"/></g>'+
+            '<g class="s-arml"><rect class="limb" x="78" y="76" width="10" height="60" rx="5"/></g>'+
+            '<g class="s-head"><circle class="head" cx="100" cy="48" r="19"/></g>'+
+          '</g>'+
+        '</g>';
+    }
+    return '<svg class="st-figure st-'+anim+'" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="스트레칭 동작 시연">'+body+'</svg>';
+  }
+  /* 각 스트레칭: a=애니메이션, pose=자세(sit), props=소품(chair·support·wall·towel) */
+  var ST_META = {
+    neck:[
+      {a:'neckSide', mus:[
+        {n:'흉쇄유돌근', act:'고개를 옆으로 기울이고 반대쪽으로 돌리는 목 옆 근육'},
+        {n:'상부 승모근', act:'목과 어깨를 잇고 머리를 지탱·으쓱하는 근육'},
+        {n:'사각근', act:'목 옆에서 목을 굽히고 갈비뼈를 들어 호흡을 돕는 근육'}
+      ]},
+      {a:'neckFront', mus:[
+        {n:'경부 굴곡근(목 앞 근육)', act:'고개를 앞으로 숙이는 근육 — 턱을 들면 늘어남'},
+        {n:'흉쇄유돌근(앞)', act:'턱을 들 때 앞목이 길게 늘어나는 근육'},
+        {n:'설골근', act:'턱 아래·목 앞을 지나 삼킴을 돕는 근육'}
+      ]},
+      {a:'neckBack', mus:[
+        {n:'경부 신전근(목 폄근)', act:'고개를 뒤로 젖히고 머리를 세우는 목 뒤 근육 — 숙이면 늘어남'},
+        {n:'상부 승모근', act:'머리 뒤~어깨를 잇고 머리 무게를 지탱'},
+        {n:'두판상근·경판상근', act:'머리·목을 세우고 회전시키는 근육'}
+      ]}
+    ],
+    shoulder:[
+      {a:'shoulderRoll', mus:[
+        {n:'삼각근', act:'팔을 앞·옆·뒤로 들어 올리는 어깨의 주 근육'},
+        {n:'승모근', act:'어깨를 으쓱하고 견갑골을 회전시키는 근육'},
+        {n:'회전근개', act:'어깨 관절을 감싸 안정시키는 4개의 심부 근육'}
+      ]},
+      {a:'armCross', mus:[
+        {n:'후면 삼각근', act:'어깨 뒤쪽에서 팔을 뒤로 보내는 근육 — 당기면 늘어남'},
+        {n:'능형근', act:'견갑골을 척추 쪽으로 모으는 등 근육'}
+      ]},
+      {a:'triceps', mus:[
+        {n:'상완삼두근', act:'팔꿈치를 펴는 팔 뒤쪽 근육 — 접어 당기면 늘어남'},
+        {n:'광배근', act:'팔을 아래·뒤로 당기는 넓은 등 근육'}
+      ]}
+    ],
+    core:[
+      {a:'sideBend', mus:[
+        {n:'복사근(내·외)', act:'몸통을 옆으로 굽히고 비트는 옆구리 근육'},
+        {n:'요방형근', act:'허리 옆에서 척추를 세우고 골반을 안정시키는 근육'}
+      ]},
+      {a:'seatTwist', pose:'sit', props:['chair'], mus:[
+        {n:'복사근', act:'몸통을 좌우로 회전시키는 옆구리 근육'},
+        {n:'척추기립근', act:'척추를 세우고 회전을 보조하는 등 근육'}
+      ]},
+      {a:'backExt', mus:[
+        {n:'척추기립근', act:'허리를 펴고 상체를 곧게 세우는 근육'},
+        {n:'대둔근', act:'골반을 세워 허리 폄을 돕는 엉덩이 근육'}
+      ]}
+    ],
+    hip:[
+      {a:'seatForward', pose:'sit', props:['chair','cross'], mus:[
+        {n:'대둔근', act:'엉덩이의 가장 큰 근육, 몸을 세우고 밀어 올림 — 숙이면 늘어남'},
+        {n:'이상근(궁둥구멍근)', act:'고관절을 바깥으로 돌리는 엉덩이 심부 근육'}
+      ]},
+      {a:'seatKneePull', pose:'sit', props:['chair'], mus:[
+        {n:'대둔근·햄스트링', act:'고관절을 펴는 근육 — 무릎을 당기면 늘어남'},
+        {n:'장요근', act:'고관절을 굽혀 무릎을 몸쪽으로 당기는 근육'}
+      ]}
+    ],
+    thigh:[
+      {a:'quad', props:['support'], mus:[
+        {n:'대퇴사두근', act:'무릎을 펴는 허벅지 앞 근육 — 발목을 당기면 늘어남'},
+        {n:'장요근', act:'고관절 앞쪽에서 다리를 앞으로 드는 근육'}
+      ]},
+      {a:'seatHamstring', pose:'sit', props:['chair'], mus:[
+        {n:'햄스트링', act:'무릎을 굽히고 고관절을 펴는 허벅지 뒤 근육'},
+        {n:'비복근', act:'종아리 위쪽에서 무릎 굽힘을 돕는 근육'}
+      ]}
+    ],
+    knee:[
+      {a:'seatKneeExt', pose:'sit', props:['chair'], mus:[
+        {n:'대퇴사두근', act:'무릎을 곧게 펴는 허벅지 앞 근육(강화)'},
+        {n:'슬개건', act:'무릎뼈와 정강이뼈를 잇는 힘줄'}
+      ]},
+      {a:'forwardBend', mus:[
+        {n:'햄스트링', act:'무릎 뒤를 지나는 허벅지 뒤 근육 — 숙이면 늘어남'},
+        {n:'비복근', act:'무릎 뒤~종아리를 잇는 근육'}
+      ]}
+    ],
+    calf:[
+      {a:'lunge', props:['wall'], mus:[
+        {n:'비복근', act:'발끝으로 바닥을 미는 종아리의 큰 근육'},
+        {n:'가자미근', act:'종아리 심부, 서 있을 때 몸을 지탱하는 근육'},
+        {n:'아킬레스건', act:'종아리와 발꿈치를 잇는 굵은 힘줄'}
+      ]},
+      {a:'seatAnkle', pose:'sit', props:['chair'], mus:[
+        {n:'전경골근', act:'정강이 앞에서 발끝을 들어 올리는 근육 — 눌러 펴면 늘어남'}
+      ]}
+    ],
+    ankle:[
+      {a:'seatAnkle', pose:'sit', props:['chair'], mus:[
+        {n:'비골근', act:'발목 바깥에서 발목을 안정시키고 돌리는 근육'},
+        {n:'전경골근·종아리근', act:'발을 위아래로 움직이는 근육'}
+      ]},
+      {a:'seatAnkle', pose:'sit', props:['chair','towel'], mus:[
+        {n:'족저근막', act:'발바닥을 지나는 두꺼운 섬유막, 발 아치를 지탱'},
+        {n:'발가락 굽힘근', act:'발가락을 구부려 바닥을 움켜쥐는 근육'}
+      ]},
+      {a:'seatToes', pose:'sit', props:['chair'], mus:[
+        {n:'발가락 굽힘·폄근', act:'발가락을 오므리고 펴는 근육'},
+        {n:'발 내재근', act:'발 아치와 균형을 잡아 주는 발 속 작은 근육들'}
+      ]}
+    ]
+  };
+  function openStretch(key, idx){
+    var p = BODY_PARTS[key];
+    if(!p || !p.stretches){ return; }
+    var s = p.stretches[idx];
+    if(!s){ return; }
+    var meta = (ST_META[key] && ST_META[key][idx]) || {a:'neckSide'};
+    var propName = {chair:'🪑 의자', support:'🪑 의자(손잡이)', wall:'🧱 벽', towel:'🧻 수건'};
+    var badges = '<span>' + p.title + '</span><span>⏱ ' + s.hold + '</span>';
+    (meta.props || []).forEach(function(pr){ if(propName[pr]){ badges += '<span>' + propName[pr] + '</span>'; } });
+    document.getElementById('stTitle').textContent = s.name + ' (' + s.area + ')';
+    document.getElementById('stStage').innerHTML = stretchSVG(meta.a, meta.pose, meta.props);
+    document.getElementById('stBadges').innerHTML = badges;
+    document.getElementById('stHow').innerHTML = '<b>따라하기</b> · ' + s.how;
+    var musHtml = (meta.mus || []).map(function(m){
+      return '<li><b>' + m.n + '</b><span>' + m.act + '</span></li>';
+    }).join('');
+    document.getElementById('stMuscle').innerHTML = musHtml ?
+      '<h4 class="st-mus-title">🎯 사용되는 근육</h4><ul class="st-mus-list">' + musHtml + '</ul>' : '';
+    document.getElementById('stretchModal').classList.add('open');
+  }
+  function closeStretch(){
+    document.getElementById('stStage').innerHTML = '';
+    document.getElementById('stretchModal').classList.remove('open');
+  }
+  /* ===== 부위별 사람 모형 (body explorer) ===== */
+  var BODY_PARTS = {
+    neck:{
+      title:'목', icon:'💆',
+      muscles:'흉쇄유돌근·사각근(옆)·목 폄근(뒤)·목 굽힘근(앞)',
+      use:[
+        '고개를 돌려 <b>좌우·뒤를 살필 때</b> 씁니다(길 건너기, 뒤차 확인).',
+        '고개를 들어 위를 보거나 아래를 내려다볼 때 씁니다.',
+        '머리를 곧게 세워 시선을 수평으로 유지합니다.'
+      ],
+      why:[
+        '목이 뻣뻣하면 <b>뒤·옆을 잘 못 돌아봐</b> 장애물·차량을 놓쳐 넘어지기 쉽습니다.',
+        '목 근육은 균형 감각(속귀 전정기관)과 이어져 자세 안정에 중요합니다.'
+      ],
+      tip:'통증·어지럼이 있으면 천천히 반동 없이 하고, 아프면 즉시 멈추세요.',
+      stretches:[
+        {area:'목 옆부분', name:'목 옆 늘리기', how:'머리를 한쪽 어깨 쪽으로 천천히 기울여 반대쪽 목 옆이 늘어나는 것을 느낍니다. 어깨는 내린 채 유지.', hold:'15초 × 좌우'},
+        {area:'목 앞부분', name:'목 앞 늘리기', how:'입을 다문 채 턱을 천천히 들어 천장을 바라보며 목 앞을 부드럽게 늘립니다.', hold:'10초 × 2회'},
+        {area:'목 뒷부분', name:'목 뒤 늘리기', how:'턱을 가슴 쪽으로 천천히 당겨 목 뒤가 늘어나는 것을 느낍니다. 손을 뒤통수에 얹어 살짝 도와도 좋습니다.', hold:'15초 × 2회'}
+      ],
+      ex:['stretch']
+    },
+    shoulder:{
+      title:'어깨·팔', icon:'💪',
+      muscles:'삼각근(어깨)·이두/삼두근(팔)·광배근(등 옆)',
+      use:[
+        '높은 선반의 물건을 꺼내거나 빨래를 널 때 팔을 위로 뻗습니다.',
+        '문을 밀고 당기거나 지팡이·손잡이를 잡을 때 팔 힘을 씁니다.',
+        '균형을 잃는 순간 팔을 뻗어 <b>난간·벽을 붙잡습니다</b>(보호 반응).'
+      ],
+      why:[
+        '팔 힘이 있으면 넘어지려 할 때 지지물을 잡아 낙상을 막습니다.',
+        '넘어져도 <b>팔로 충격을 분산</b>해 고관절·머리 부상을 줄입니다.'
+      ],
+      tip:'어깨가 굳으면 상체가 앞으로 굽어 균형을 잃기 쉬우니 스트레칭으로 자주 풀어 주세요.',
+      stretches:[
+        {area:'어깨 전체', name:'어깨 돌리기', how:'양 어깨를 앞→위→뒤로 크게 천천히 돌립니다. 반대 방향도 반복.', hold:'앞뒤 각 10회'},
+        {area:'어깨 뒤', name:'팔 교차 스트레칭', how:'한 팔을 반대쪽으로 쭉 뻗고 다른 팔로 감싸 몸쪽으로 당깁니다.', hold:'15초 × 좌우'},
+        {area:'팔 뒤(삼두)', name:'팔 뒤 늘리기', how:'한 팔을 머리 뒤로 접어 팔꿈치를 반대 손으로 눌러 팔 뒤를 늘립니다.', hold:'15초 × 좌우'}
+      ],
+      ex:['stretch']
+    },
+    core:{
+      title:'코어·몸통', icon:'🎯',
+      muscles:'복근·척추기립근(허리)·복사근(옆구리)',
+      use:[
+        '앉았다 일어서고 침대에서 몸을 일으킬 때 몸통을 지지합니다.',
+        '<b>뒤를 돌아보거나</b> 방향을 틀 때 상체를 안정적으로 회전시킵니다.',
+        '걷는 동안 상체를 곧게 세워 흔들림을 줄입니다.'
+      ],
+      why:[
+        '코어가 튼튼하면 중심이 흔들려도 곧바로 자세를 회복해 넘어지지 않습니다.',
+        '약하면 일어설 때 앞으로 쏠리고, 굽은 자세로 균형이 더 나빠집니다.'
+      ],
+      tip:'배에 살짝 힘을 주는 습관만으로도 중심 잡기가 좋아집니다.',
+      stretches:[
+        {area:'옆구리', name:'옆구리 늘리기', how:'한 팔을 머리 위로 뻗고 상체를 반대쪽으로 천천히 기울입니다.', hold:'15초 × 좌우'},
+        {area:'허리(회전)', name:'앉아 허리 비틀기', how:'의자에 앉아 상체를 한쪽으로 천천히 돌려 등받이를 잡습니다.', hold:'15초 × 좌우'},
+        {area:'허리(폄)', name:'허리 펴기', how:'서서 양손을 허리에 대고 상체를 뒤로 부드럽게 젖힙니다.', hold:'10초 × 2회'}
+      ],
+      ex:['sit','balance','stretch']
+    },
+    hip:{
+      title:'엉덩이', icon:'🍑',
+      muscles:'대둔근(엉덩이 뒤)·중둔근(엉덩이 옆)',
+      use:[
+        '의자·바닥·변기에서 일어설 때 몸을 밀어 올립니다.',
+        '걸을 때 <b>골반이 한쪽으로 기울지 않게</b> 잡아 줍니다.',
+        '한 발로 설 때 골반을 수평으로 유지합니다.'
+      ],
+      why:[
+        '엉덩이 근육이 약하면 걸을 때 좌우로 흔들려 균형을 잃습니다.',
+        '계단·의자에서 일어서는 힘의 핵심이라 <b>낙상 예방에 가장 중요</b>합니다.'
+      ],
+      tip:'걷기와 계단 오르기가 엉덩이 근육에 가장 좋은 운동입니다.',
+      stretches:[
+        {area:'엉덩이', name:'앉아 엉덩이 스트레칭', how:'의자에 앉아 한쪽 발목을 반대 무릎 위에 올리고 상체를 천천히 앞으로 숙입니다.', hold:'20초 × 좌우'},
+        {area:'고관절', name:'무릎 당기기', how:'앉거나 누운 채 한쪽 무릎을 두 손으로 가슴 쪽으로 당깁니다.', hold:'15초 × 좌우'}
+      ],
+      ex:['sit','balance']
+    },
+    thigh:{
+      title:'허벅지', icon:'🦵',
+      muscles:'대퇴사두근(앞)·햄스트링(뒤)',
+      use:[
+        '앉았다 일어서기, 계단 오르내리기의 주된 힘입니다.',
+        '걷다가 <b>갑자기 멈추거나 방향을 바꿀 때</b> 다리를 제어합니다.',
+        '몸이 기울 때 다리로 버텨 넘어지지 않게 합니다.'
+      ],
+      why:[
+        '허벅지 힘은 나이 들며 가장 빨리 줄어드는 근육(근감소증)입니다.',
+        '이 힘이 있어야 발을 헛디뎌도 <b>다리로 버텨</b> 낙상을 막습니다.'
+      ],
+      tip:'앉았다 일어서기와 탄력밴드 운동으로 집중 강화할 수 있습니다.',
+      stretches:[
+        {area:'허벅지 앞', name:'허벅지 앞 늘리기', how:'벽·의자를 잡고 서서 한쪽 발목을 손으로 잡아 엉덩이 쪽으로 당깁니다.', hold:'15초 × 좌우'},
+        {area:'허벅지 뒤(햄스트링)', name:'허벅지 뒤 늘리기', how:'앉아서 한쪽 다리를 곧게 펴고 발끝을 향해 상체를 천천히 숙입니다.', hold:'20초 × 좌우'}
+      ],
+      ex:['sit','band']
+    },
+    knee:{
+      title:'무릎', icon:'🧎',
+      muscles:'대퇴사두근 힘줄·슬개골(무릎뼈) 안정근·무릎 인대',
+      use:[
+        '무릎을 굽혔다 펴며 체중을 지지합니다.',
+        '계단을 <b>내려갈 때·앉을 때</b> 충격을 흡수합니다.',
+        '걷는 동안 다리를 부드럽게 굽혀 지면 충격을 완화합니다.'
+      ],
+      why:[
+        '무릎이 불안정하면 계단·경사에서 힘이 풀려 <b>주저앉듯 넘어집니다.</b>',
+        '허벅지 근육으로 무릎을 받쳐 주어야 통증 없이 안전하게 걷습니다.'
+      ],
+      tip:'통증이 있으면 무리하지 말고 앉아서 하는 무릎 펴기부터 시작하세요.',
+      stretches:[
+        {area:'무릎 앞', name:'앉아 무릎 펴기', how:'의자에 앉아 한쪽 다리를 앞으로 곧게 펴 3초 유지한 뒤 천천히 내립니다.', hold:'10회 × 좌우'},
+        {area:'무릎 뒤(오금)', name:'오금 늘리기', how:'선 채 한 발을 앞으로 내밀고 발끝을 든 뒤 상체를 숙여 무릎 뒤를 늘립니다.', hold:'15초 × 좌우'}
+      ],
+      ex:['sit','band']
+    },
+    calf:{
+      title:'종아리', icon:'🦿',
+      muscles:'비복근·가자미근(종아리)·전경골근(정강이 앞)',
+      use:[
+        '발끝으로 바닥을 밀어 걸음을 앞으로 나아가게 합니다.',
+        '<b>발끝을 들어 문턱·카펫에 걸리지 않게</b> 합니다(정강이).',
+        '발뒤꿈치를 들어 높은 곳에 손을 뻗습니다.'
+      ],
+      why:[
+        '정강이 힘이 약하면 발끝이 처져 <b>문턱에 걸려 넘어집니다.</b>',
+        '종아리 근육은 다리 피를 심장으로 밀어 올려 붓기·저림을 줄입니다.'
+      ],
+      tip:'발뒤꿈치 들었다 내리기를 하루 여러 번 반복하면 좋습니다.',
+      stretches:[
+        {area:'종아리', name:'벽 밀기 스트레칭', how:'벽을 짚고 한 발을 뒤로 뻗어 뒤꿈치를 바닥에 붙인 채 종아리를 늘립니다.', hold:'20초 × 좌우'},
+        {area:'정강이 앞', name:'정강이 늘리기', how:'앉아서 발등을 바닥 쪽으로 눌러 정강이 앞쪽을 늘립니다.', hold:'15초 × 좌우'}
+      ],
+      ex:['heeltoe','ankle']
+    },
+    ankle:{
+      title:'발목·발', icon:'🦶',
+      muscles:'발목 안정근·발바닥 근육·인대',
+      use:[
+        '울퉁불퉁한 바닥에 발을 맞춰 균형을 잡습니다.',
+        '한 발로 설 때 발목이 몸을 붙잡아 줍니다.',
+        '<b>발바닥 감각</b>으로 지면 상태를 느껴 헛디딤을 줄입니다.'
+      ],
+      why:[
+        '발목이 튼튼하고 유연해야 경사·계단·문턱에서 <b>발이 접질리지 않습니다.</b>',
+        '균형의 가장 아래 토대라 낙상 예방의 시작점입니다.'
+      ],
+      tip:'앉아서 발목 돌리기로 매일 유연성을 유지하세요.',
+      stretches:[
+        {area:'발목', name:'발목 돌리기', how:'발을 살짝 들어 발끝으로 크게 원을 그립니다. 시계·반시계 양방향.', hold:'좌우 각 10회'},
+        {area:'발바닥', name:'발바닥 늘리기', how:'앉아서 수건을 발바닥에 걸고 발끝을 몸쪽으로 천천히 당깁니다.', hold:'20초 × 좌우'},
+        {area:'발가락', name:'발가락 펴기', how:'발가락을 쫙 벌렸다 오므리기를 반복합니다.', hold:'10회 × 2세트'}
+      ],
+      ex:['balance','heeltoe','ankle']
+    }
+  };
+  function selectPart(key){
+    var p = BODY_PARTS[key];
+    if(!p){ return; }
+    document.querySelectorAll('.bp-region, .bp-chip').forEach(function(el){
+      el.classList.toggle('active', el.getAttribute('data-part') === key);
+    });
+    var li = function(arr){ return (arr || []).map(function(s){ return '<li>' + s + '</li>'; }).join(''); };
+    var stHtml = (p.stretches || []).map(function(s, i){
+      return '<div class="bp-stretch">' +
+        '<span class="bp-sub">' + s.area + '</span>' +
+        '<b>' + s.name + '</b>' +
+        '<p>' + s.how + '</p>' +
+        '<div class="bp-stretch-foot">' +
+          '<span class="bp-hold">⏱ ' + s.hold + '</span>' +
+          '<button class="bp-play" onclick="openStretch(\'' + key + '\',' + i + ')">▶ 영상 보기</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    var exHtml = (p.ex || []).map(function(k){
+      var e = EXERCISES[k];
+      if(!e){ return ''; }
+      return '<button class="bp-ex-btn" onclick="openExercise(\'' + k + '\')">▶ ' + e.title + '</button>';
+    }).join('');
+    document.getElementById('bpPanel').innerHTML =
+      '<div class="bp-title">' + p.icon + ' ' + p.title + '</div>' +
+      '<span class="bp-muscle">주요 근육: ' + p.muscles + '</span>' +
+      '<div class="bp-stretch-title">🧘 부위별 스트레칭</div>' +
+      '<div class="bp-stretch-list">' + stHtml + '</div>' +
+      '<div class="bp-block"><h4>💡 근육이 쓰이는 방법</h4><ul>' + li(p.use) + '</ul></div>' +
+      '<div class="bp-block why"><h4>✅ 왜 스트레칭·단련해야 하나요?</h4><ul>' + li(p.why) + '</ul></div>' +
+      (p.tip ? '<div class="bp-tip">⚠️ ' + p.tip + '</div>' : '') +
+      '<div class="bp-ex-title">🏃 이 부위 관련 운동</div>' +
+      '<div class="bp-ex-list">' + exHtml + '</div>';
+  }
+
+  var EXERCISES = {
+    sit:{cls:'ex-sit', title:'앉았다 일어서기',
+      badges:['초급 · 쉬움','⏱ 5분','🔁 10회 × 2세트'],
+      steps:['의자 앞쪽에 허리를 곧게 펴고 걸터앉습니다.','양발을 어깨너비로 벌려 바닥에 단단히 붙입니다.','팔은 가슴 앞으로 모으고 반동 없이 천천히 일어섭니다.','2초간 멈춘 뒤 천천히 앉습니다. 10회씩 2세트 반복합니다.'],
+      muscles:[
+        {m:'대퇴사두근 (허벅지 앞)', u:'무릎을 펴는 힘을 만듭니다. <b>의자·변기·바닥에서 일어설 때, 계단을 오를 때</b> 몸을 밀어 올리는 핵심 근육이에요.'},
+        {m:'대둔근 (엉덩이)', u:'골반과 상체를 곧게 세워 줍니다. <b>일어서는 순간 뒤로 넘어가지 않게</b> 잡아 주고, 걸을 때 앞으로 미는 추진력을 냅니다.'},
+        {m:'코어 (복근·허리)', u:'몸의 중심을 잡아 줍니다. <b>일어설 때 휘청이거나 앞으로 쏠리는 것을 막아</b> 안정적으로 서게 합니다.'}
+      ]},
+    balance:{cls:'ex-balance', title:'한 발 서기 균형운동',
+      badges:['중급 · 보통','⏱ 6분','🔁 좌우 각 30초'],
+      steps:['벽이나 튼튼한 의자를 한 손으로 가볍게 잡습니다.','한쪽 무릎을 천천히 들어 올립니다.','시선은 정면, 배에 힘을 준 채 30초간 버팁니다.','반대쪽 다리도 같은 방법으로 반복합니다.'],
+      muscles:[
+        {m:'중둔근 (엉덩이 옆)', u:'골반이 한쪽으로 기울지 않게 잡아 줍니다. <b>한 발로 서거나 걸을 때 좌우로 흔들리는 것을 막아</b> 곧게 걷게 합니다.'},
+        {m:'발목 안정근 (종아리 바깥)', u:'발목이 접질리지 않도록 붙잡아 줍니다. <b>울퉁불퉁한 길·문턱에서 발이 꺾이는 것을 방지</b>합니다.'},
+        {m:'코어 (복근·허리)', u:'몸의 중심축을 유지합니다. <b>순간적으로 균형을 잃었을 때 빠르게 자세를 되찾도록</b> 도와 넘어짐을 막습니다.'}
+      ]},
+    heeltoe:{cls:'ex-heeltoe', title:'발뒤꿈치·발끝 걷기',
+      badges:['중급 · 보통','⏱ 7분','🔁 10걸음 × 3회'],
+      steps:['앞발의 뒤꿈치에 뒷발의 발끝을 붙이며 일직선으로 걷습니다.','양팔을 자연스럽게 흔들어 균형을 잡습니다.','시선은 2~3m 앞을 바라봅니다.','10걸음 걷고 돌아오기를 3회 반복합니다.'],
+      muscles:[
+        {m:'종아리근 (비복근·가자미근)', u:'발끝으로 바닥을 미는 힘을 만듭니다. <b>걸을 때 앞으로 나아가고, 발뒤꿈치를 들어 높은 곳에 손 뻗을 때</b> 씁니다.'},
+        {m:'전경골근 (정강이 앞)', u:'발끝을 위로 들어 올립니다. <b>걸을 때 발끝이 바닥·문턱에 걸려 넘어지는 것을 막아 주는</b> 아주 중요한 근육이에요.'},
+        {m:'발목 협응력', u:'좁은 지지면에서 균형을 잡습니다. <b>좁은 통로·계단·경사로에서 안정적으로 발을 딛도록</b> 훈련됩니다.'}
+      ]},
+    ankle:{cls:'ex-ankle', title:'앉아서 발목 돌리기',
+      badges:['초급 · 쉬움','⏱ 4분','🔁 좌우 각 20회'],
+      steps:['의자에 허리를 펴고 편안히 앉습니다.','한쪽 다리를 살짝 들어 발끝으로 큰 원을 그립니다.','시계 방향 10회, 반대 방향 10회 돌립니다.','반대쪽 발목도 동일하게 반복합니다.'],
+      muscles:[
+        {m:'발목 주변 근육·인대', u:'관절을 부드럽고 튼튼하게 만듭니다. <b>경사·계단에서 발이 지면 각도에 자연스럽게 적응</b>해 접질림을 줄입니다.'},
+        {m:'종아리 근육 (혈액 펌프)', u:'다리로 내려온 피를 심장으로 밀어 올립니다. <b>오래 앉아 있어도 다리가 붓거나 저리는 것을 예방</b>합니다.'},
+        {m:'발가락·발바닥 감각', u:'바닥 상태를 감지합니다. <b>발을 딛는 순간 균형 정보를 뇌에 전달</b>해 헛디딤을 줄입니다.'}
+      ]},
+    band:{cls:'ex-band', title:'탄력밴드 하체운동',
+      badges:['고급 · 도전','⏱ 8분','🔁 12회 × 3세트'],
+      steps:['의자에 앉아 발바닥에 탄력밴드를 겁니다.','밴드 양끝을 손으로 잡아 고정합니다.','무릎을 펴 다리를 앞으로 천천히 밀어냅니다.','2초 멈춘 뒤 천천히 되돌아옵니다. 12회씩 3세트 반복합니다.'],
+      muscles:[
+        {m:'대퇴사두근 (허벅지 앞)', u:'밴드 저항으로 무릎 펴는 힘을 본격적으로 키웁니다. <b>오래 서 있기, 언덕·계단 오르기</b>가 한결 수월해집니다.'},
+        {m:'햄스트링 (허벅지 뒤)', u:'무릎을 구부리고 골반을 안정시킵니다. <b>걸을 때 다리를 제어하고, 갑자기 멈추거나 방향을 틀 때</b> 몸을 잡아 줍니다.'},
+        {m:'하체 근지구력 전반', u:'근감소증(노화로 근육이 줄어드는 것)을 늦춥니다. <b>발을 헛디뎌 넘어지려 할 때 버티는 힘</b>이 바로 이 근력에서 나옵니다.'}
+      ]},
+    stretch:{cls:'ex-stretch', title:'스트레칭 마무리',
+      badges:['초급 · 쉬움','⏱ 5분','🔁 동작당 15초'],
+      steps:['양팔을 머리 위로 곧게 뻗습니다.','숨을 내쉬며 상체를 옆으로 천천히 기울입니다.','15초간 유지하며 옆구리가 늘어나는 것을 느낍니다.','반대쪽도 동일하게 반복하고 호흡을 고릅니다.'],
+      muscles:[
+        {m:'옆구리·몸통 (복사근·허리 근육)', u:'상체를 비틀고 기울이는 유연성을 키웁니다. <b>뒤를 돌아보거나 바닥 물건을 집을 때 삐끗하는 것을 예방</b>합니다.'},
+        {m:'어깨·팔 (가동 범위)', u:'팔을 위로 뻗는 관절 범위를 넓힙니다. <b>높은 선반의 물건을 꺼내는 동작</b>이 편해집니다.'},
+        {m:'전신 근육 이완', u:'운동으로 뭉친 근육을 풀어 줍니다. <b>근육 경직과 다음 날 통증·부상을 줄여</b> 꾸준한 운동을 돕습니다.'}
+      ]}
+  };
+  function openExercise(key){
+    var ex = EXERCISES[key];
+    if(!ex){ return; }
+    document.getElementById('exTitle').textContent = ex.title + ' 운동 영상';
+    document.getElementById('exStage').innerHTML = figureSVG(ex.cls);
+    document.getElementById('exBadges').innerHTML =
+      ex.badges.map(function(b){ return '<span>' + b + '</span>'; }).join('');
+    document.getElementById('exSteps').innerHTML =
+      ex.steps.map(function(s){ return '<li>' + s + '</li>'; }).join('');
+    var mus = ex.muscles || [];
+    document.getElementById('exMuscle').innerHTML =
+      '<p class="ex-muscle-title">💪 이 운동으로 발달하는 근육과 쓰임</p><ul>' +
+      mus.map(function(x){
+        return '<li><span class="m-name">' + x.m + '</span> — <span class="m-use">' + x.u + '</span></li>';
+      }).join('') + '</ul>';
+    document.getElementById('exModal').classList.add('open');
+  }
+  function closeExercise(){
+    document.getElementById('exStage').innerHTML = '';
+    document.getElementById('exModal').classList.remove('open');
+  }
+
+  /* ===== 주차별 참고 영상(유튜브) ===== */
+  function openVideo(id, title){
+    document.getElementById('videoTitle').textContent = title;
+    document.getElementById('videoFrame').innerHTML =
+      '<iframe src="https://www.youtube.com/embed/' + id + '?rel=0&autoplay=1" ' +
+      'title="' + title + '" allow="accelerometer; autoplay; clipboard-write; ' +
+      'encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    document.getElementById('videoModal').classList.add('open');
+  }
+  function closeVideo(){
+    document.getElementById('videoFrame').innerHTML = '';   // iframe 제거로 재생 정지
+    document.getElementById('videoModal').classList.remove('open');
+  }
+
+  /* ===== 프로그램 권역 필터 ===== */
+  function filterPrograms(region, btn){
+    document.querySelectorAll('#regionFilter .chip').forEach(function(c){c.classList.remove('active');});
+    btn.classList.add('active');
+    document.querySelectorAll('#programGrid .edu-card').forEach(function(card){
+      card.style.display = (region === '전체' || card.dataset.region === region) ? '' : 'none';
+    });
+  }
+  function applyProgram(name, url){
+    if(url){
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    alert('「' + name + '」 신청 페이지로 이동합니다.\n(프로토타입)');
+  }
+
+  /* ===== 전국 재활 및 복지센터 데이터 (실재하는 센터, 지역별) ===== */
+  var CENTERS = [
+    /* ---------- 서울 ---------- */
+    {type:'재활', sido:'서울', name:'국립재활원',              addr:'서울 강북구 삼각산로 58',        desc:'국가 중앙 재활 전문기관 · 재활치료·보조기구'},
+    {type:'재활', sido:'서울', name:'서울재활병원',            addr:'서울 은평구 갈현로7길 21',       desc:'노인·성인 재활 전문 · 물리/작업치료'},
+    {type:'복지', sido:'서울', name:'서울노인복지센터',        addr:'서울 종로구 삼일대로 467',       desc:'어르신 여가·건강·평생교육 프로그램'},
+    {type:'복지', sido:'서울', name:'종로노인종합복지관',      addr:'서울 종로구 계동길 6',           desc:'어르신 복지·여가·건강 프로그램'},
+    {type:'복지', sido:'서울', name:'시립노원노인종합복지관',   addr:'서울 노원구 노원로 76',          desc:'어르신 복지·건강·문화 프로그램'},
+    /* ---------- 경기 ---------- */
+    {type:'재활', sido:'경기', name:'국립교통재활병원',        addr:'경기 양평군 강상면 강상로 260',   desc:'국립 · 교통사고·중증 재활 전문'},
+    {type:'재활', sido:'경기', name:'보바스기념병원',          addr:'경기 성남시 분당구 대왕판교로 155', desc:'뇌졸중·노인성질환 재활 전문'},
+    {type:'복지', sido:'경기', name:'수원시노인종합복지관',     addr:'경기 수원시 팔달구',             desc:'어르신 복지·건강·여가 프로그램'},
+    {type:'복지', sido:'경기', name:'고양시노인종합복지관',     addr:'경기 고양시 덕양구',             desc:'어르신 복지·건강·문화 프로그램'},
+    /* ---------- 인천 ---------- */
+    {type:'재활', sido:'인천', name:'경인권역재활병원',        addr:'인천 연수구 함박뫼로 6',         desc:'경인권역 공공재활 거점'},
+    {type:'복지', sido:'인천', name:'인천노인종합문화회관',     addr:'인천 연수구',                    desc:'어르신 복지·문화·여가 프로그램'},
+    /* ---------- 강원 ---------- */
+    {type:'재활', sido:'강원', name:'강원특별자치도재활병원',   addr:'강원 춘천시 신샘밭로 641',        desc:'강원권역 재활 거점 병원'},
+    {type:'복지', sido:'강원', name:'춘천노인종합복지관',       addr:'강원 춘천시',                    desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 대전 ---------- */
+    {type:'재활', sido:'대전', name:'대전충청권역 의료재활센터(충남대병원)', addr:'대전 중구 문화로 282', desc:'충청권역 재활 · 대학병원 재활의학'},
+    {type:'복지', sido:'대전', name:'대전광역시노인복지관',     addr:'대전 중구',                      desc:'어르신 복지·건강·교육 프로그램'},
+    /* ---------- 충남 ---------- */
+    {type:'재활', sido:'충남', name:'단국대학교병원 재활의학과', addr:'충남 천안시 동남구 망향로 201',  desc:'대학병원 재활의학 · 어르신 재활'},
+    {type:'복지', sido:'충남', name:'천안시노인종합복지관',     addr:'충남 천안시 서북구',             desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 충북 ---------- */
+    {type:'재활', sido:'충북', name:'충북대학교병원 재활의학과', addr:'충북 청주시 서원구 1순환로 776', desc:'대학병원 재활의학'},
+    {type:'복지', sido:'충북', name:'청주시노인종합복지관',     addr:'충북 청주시 상당구',             desc:'어르신 복지·건강·교육 프로그램'},
+    /* ---------- 부산 ---------- */
+    {type:'재활', sido:'부산', name:'동아대학교병원 재활의학과', addr:'부산 서구 대신공원로 26',        desc:'대학병원 재활의학'},
+    {type:'복지', sido:'부산', name:'부산광역시노인종합복지관',  addr:'부산 부산진구',                  desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 대구 ---------- */
+    {type:'재활', sido:'대구', name:'근로복지공단 대구병원',    addr:'대구 달서구 노곡로 100',         desc:'공공 재활·물리치료'},
+    {type:'복지', sido:'대구', name:'대구광역시노인종합복지관',  addr:'대구 중구',                      desc:'어르신 복지·건강·교육 프로그램'},
+    /* ---------- 울산 ---------- */
+    {type:'재활', sido:'울산', name:'울산대학교병원 재활의학과', addr:'울산 동구 방어진순환도로 877',   desc:'대학병원 재활의학'},
+    {type:'복지', sido:'울산', name:'울산광역시노인복지관',     addr:'울산 중구',                      desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 경남 ---------- */
+    {type:'재활', sido:'경남', name:'영남권역재활병원(양산부산대병원)', addr:'경남 양산시 물금읍 금오로 20', desc:'영남권역 재활 거점'},
+    {type:'복지', sido:'경남', name:'성산노인종합복지관',       addr:'경남 창원시 성산구',             desc:'어르신 복지·건강·여가 프로그램'},
+    {type:'복지', sido:'경남', name:'진주시노인종합복지관',     addr:'경남 진주시',                    desc:'어르신 복지·건강·교육 프로그램'},
+    /* ---------- 경북 ---------- */
+    {type:'재활', sido:'경북', name:'경북권역재활병원',        addr:'경북 경산시 하양읍 도리길 45',    desc:'경북권역 재활 거점 병원'},
+    {type:'복지', sido:'경북', name:'구미시노인종합복지관',     addr:'경북 구미시',                    desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 광주 ---------- */
+    {type:'재활', sido:'광주', name:'호남권역재활병원(조선대)', addr:'광주 동구 필문대로 309',         desc:'호남권역 재활 거점 병원'},
+    {type:'복지', sido:'광주', name:'광주서구노인종합복지관',   addr:'광주 서구',                      desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 전남 ---------- */
+    {type:'재활', sido:'전남', name:'목포중앙병원 재활의학과',  addr:'전남 목포시 영산로 623',         desc:'지역 병원 재활의학'},
+    {type:'복지', sido:'전남', name:'순천시노인복지관',         addr:'전남 순천시',                    desc:'어르신 복지·건강·여가 프로그램'},
+    /* ---------- 전북 ---------- */
+    {type:'재활', sido:'전북', name:'전북대학교병원 재활의학과', addr:'전북 전주시 덕진구 건지로 20',   desc:'대학병원 재활의학'},
+    {type:'복지', sido:'전북', name:'전주시노인복지관',         addr:'전북 전주시 완산구',             desc:'어르신 복지·건강·교육 프로그램'},
+    /* ---------- 제주 ---------- */
+    {type:'재활', sido:'제주', name:'제주권역재활병원',        addr:'제주 제주시 도령로 65',          desc:'제주권역 재활 거점 병원'},
+    {type:'복지', sido:'제주', name:'제주시노인복지관',         addr:'제주 제주시',                    desc:'어르신 복지·건강·여가 프로그램'}
+  ];
+  var currentCenters = [];
+  var centerTypeFilter = '전체';
+
+  // 지역(시/도) 선택 채우기 — 데이터에 있는 지역만
+  (function initCenterRegion(){
+    var order = ['서울','경기','인천','강원','대전','충남','충북','세종','부산','대구','울산','경남','경북','광주','전남','전북','제주'];
+    var have = {};
+    CENTERS.forEach(function(c){ have[c.sido] = true; });
+    var sel = document.getElementById('centerRegion');
+    order.forEach(function(s){
+      if(have[s]){
+        var o = document.createElement('option');
+        o.value = s; o.textContent = s;
+        sel.appendChild(o);
+      }
+    });
+  })();
+
+  function filterCenters(type, btn){
+    centerTypeFilter = type;
+    document.querySelectorAll('#typeFilter .chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    renderCenterList();
+  }
+
+  function renderCenterList(){
+    var region = document.getElementById('centerRegion').value;
+    currentCenters = CENTERS.filter(function(c){
+      var okType = (centerTypeFilter === '전체') || (c.type === centerTypeFilter);
+      var okRegion = (region === '전체') || (c.sido === region);
+      return okType && okRegion;
+    });
+    var list = document.getElementById('centerList');
+    if(currentCenters.length === 0){
+      list.innerHTML = '<li class="center-item"><div><h4>해당 조건의 센터가 없습니다</h4>' +
+                       '<span>다른 종류나 지역을 선택해 보세요.</span></div></li>';
+      return;
+    }
+    list.innerHTML = currentCenters.map(function(c, idx){
+      var badge = (c.type === '재활')
+        ? '<span class="center-type ct-rehab">🏥 재활센터</span>'
+        : '<span class="center-type ct-welfare">🏢 복지센터</span>';
+      return '<li class="center-item" tabindex="0" onclick="showCenter(' + idx + ',true)">' +
+             '<div>' + badge + '<h4>' + c.name + '</h4>' +
+             '<span>' + c.addr + '<br>' + c.desc + '</span>' +
+             '<span class="loc-btn">📍 지도에서 보기</span></div>' +
+             '<span class="dist">' + c.sido + '</span></li>';
+    }).join('');
+    showCenter(0, false);   // 첫 센터를 지도에 표시
+  }
+  renderCenterList();   // 최초 렌더
+  function showCenter(idx, doScroll){
+    var c = currentCenters[idx];
+    if(!c){ return; }
+    document.querySelectorAll('#centerList .center-item').forEach(function(el, i){
+      el.classList.toggle('active', i === idx);
+    });
+    var src;
+    if(c.ll){
+      // GPS: 현재 위치 좌표를 중심으로 해당 시설을 검색
+      src = 'https://maps.google.com/maps?hl=ko&q=' + encodeURIComponent(c.query) +
+            '&ll=' + c.ll + '&t=&z=15&ie=UTF8&iwloc=B&output=embed';
+    } else {
+      src = 'https://maps.google.com/maps?hl=ko&q=' + encodeURIComponent(c.addr + ' ' + c.name) +
+            '&t=&z=16&ie=UTF8&iwloc=B&output=embed';
+    }
+    document.getElementById('mapFrame').src = src;
+    if(doScroll){
+      document.querySelector('.map-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+
+  /* ===== GPS로 현재 위치 주변 재활·복지센터 찾기 ===== */
+  function findNearbyByGPS(){
+    var msg = document.getElementById('finderGpsMsg');
+    msg.className = 'gps-note';
+    if(insecureWarn()){
+      msg.className = 'gps-note err';
+      msg.innerHTML = '❌ 지금은 <b>file://</b>로 열려 있어 브라우저가 GPS를 차단합니다.<br>' +
+                      '<b>http://localhost</b> 또는 https 주소로 열면 위치 찾기가 동작합니다.';
+      return;
+    }
+    if(!navigator.geolocation){ msg.className = 'gps-note err'; msg.textContent = '이 기기는 위치 정보를 지원하지 않습니다.'; return; }
+    msg.textContent = '📡 현재 위치를 확인하는 중입니다...';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      lastKnownPos = pos;   // 낙상 SOS와 공유하는 최근 위치 폴백
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      msg.className = 'gps-note ok';
+      msg.textContent = '✅ 현재 위치를 찾았습니다. 지금 계신 곳 주변의 재활·복지센터를 지도에 표시합니다.';
+      showNearbyCenters(lat, lng);
+    }, function(err){
+      msg.className = 'gps-note err';
+      msg.textContent = geoErrMsg(err);
+    }, { enableHighAccuracy:true, timeout:10000, maximumAge:0 });
+  }
+
+  function showNearbyCenters(lat, lng){
+    var ll = lat.toFixed(6) + ',' + lng.toFixed(6);
+    currentCenters = [
+      {name:'내 주변 재활센터',      addr:'현재 위치 기준', tel:'☎ 지도에서 상세 확인', dist:'가까운 순', query:'재활센터',      ll:ll},
+      {name:'내 주변 노인복지관',    addr:'현재 위치 기준', tel:'☎ 지도에서 상세 확인', dist:'주변',      query:'노인복지관',    ll:ll},
+      {name:'내 주변 종합사회복지관', addr:'현재 위치 기준', tel:'☎ 지도에서 상세 확인', dist:'주변',      query:'종합사회복지관', ll:ll}
+    ];
+    document.getElementById('centerList').innerHTML = currentCenters.map(function(c, idx){
+      return '<li class="center-item" tabindex="0" onclick="showCenter(' + idx + ',true)">' +
+             '<div><h4>' + c.name + '</h4>' +
+             '<span>' + c.addr + ' · ' + c.tel + '</span>' +
+             '<span class="loc-btn">📍 지도에서 보기</span></div>' +
+             '<span class="dist">' + c.dist + '</span></li>';
+    }).join('');
+    showCenter(0, true);
+  }
+
+  /* ===== 상품 결제 ===== */
+  var PRODUCTS = [
+    {name:'미끄럼방지 양말', price:8900},
+    {name:'4발 지지 지팡이', price:29000},
+    {name:'운동용 탄력밴드', price:15000},
+    {name:'욕실 안전 손잡이', price:19900}
+  ];
+  var cart = {};
+  function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+  function changeQty(i, delta){
+    var input = document.getElementById('qty'+i);
+    var v = Math.max(1, parseInt(input.value,10) + delta);
+    input.value = v;
+  }
+  function addToCart(i){
+    var q = parseInt(document.getElementById('qty'+i).value,10);
+    cart[i] = (cart[i] || 0) + q;
+    renderCart();
+    alert('「' + PRODUCTS[i].name + '」 ' + q + '개를 장바구니에 담았습니다.');
+  }
+  function cartTotals(){
+    var count = 0, total = 0;
+    Object.keys(cart).forEach(function(i){
+      count += cart[i];
+      total += cart[i] * PRODUCTS[i].price;
+    });
+    return {count:count, total:total};
+  }
+  function renderCart(){
+    var t = cartTotals();
+    document.getElementById('cartCount').textContent = t.count;
+    document.getElementById('cartTotal').textContent = won(t.total);
+  }
+  function renderCartModal(){
+    var list = document.getElementById('cartItems');
+    var keys = Object.keys(cart);
+    if(keys.length === 0){
+      list.innerHTML = '<li class="cart-empty">장바구니가 비어 있습니다.<br>마음에 드는 상품을 담아보세요.</li>';
+    } else {
+      list.innerHTML = keys.map(function(i){
+        var p = PRODUCTS[i];
+        return '<li class="cart-row">' +
+          '<span class="c-name">' + p.name + '</span>' +
+          '<span class="qty" style="margin:0;">' +
+            '<button onclick="cartStep(' + i + ',-1)">−</button>' +
+            '<input type="text" value="' + cart[i] + '" readonly>' +
+            '<button onclick="cartStep(' + i + ',1)">＋</button>' +
+          '</span>' +
+          '<span class="c-price">' + won(p.price * cart[i]) + '</span>' +
+          '<button class="c-remove" onclick="cartRemove(' + i + ')" title="삭제">🗑️</button>' +
+        '</li>';
+      }).join('');
+    }
+    document.getElementById('cartModalTotal').textContent = won(cartTotals().total);
+  }
+  function cartStep(i, delta){
+    cart[i] = (cart[i] || 0) + delta;
+    if(cart[i] <= 0){ delete cart[i]; }
+    renderCart();
+    renderCartModal();
+  }
+  function cartRemove(i){
+    delete cart[i];
+    renderCart();
+    renderCartModal();
+  }
+  function openCart(){
+    renderCartModal();
+    document.getElementById('cartModal').classList.add('open');
+  }
+  function checkoutFromCart(){
+    if(cartTotals().count === 0){ alert('장바구니가 비어 있습니다. 먼저 상품을 담아주세요.'); return; }
+    closeModal('cartModal');
+    openPayment();
+  }
+  function openPayment(){
+    var t = cartTotals();
+    if(t.count === 0){ alert('먼저 상품을 장바구니에 담아주세요.'); return; }
+    var list = document.getElementById('orderList');
+    list.innerHTML = '';
+    Object.keys(cart).forEach(function(i){
+      var li = document.createElement('li');
+      li.innerHTML = '<span>' + PRODUCTS[i].name + ' × ' + cart[i] + '</span><span>' + won(cart[i]*PRODUCTS[i].price) + '</span>';
+      list.appendChild(li);
+    });
+    document.getElementById('payTotal').textContent = won(t.total);
+    document.getElementById('payStep1').style.display = '';
+    document.getElementById('payStep2').style.display = 'none';
+    document.getElementById('payModal').classList.add('open');
+  }
+  function doPay(){
+    var method = document.querySelector('input[name="pay"]:checked').value;
+    var buyer = document.getElementById('buyer').value.trim();
+    var addr = document.getElementById('addr').value.trim();
+    if(!buyer || !addr){ alert('받는 분 성함과 배송지 주소를 입력해 주세요.'); return; }
+    var t = cartTotals();
+    document.getElementById('payDoneMsg').textContent =
+      buyer + '님, ' + method + '(으)로 ' + won(t.total) + ' 결제가 완료되었습니다.';
+    document.getElementById('payStep1').style.display = 'none';
+    document.getElementById('payStep2').style.display = '';
+    cart = {};
+    renderCart();
+  }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+  /* ===== 위치(GPS) 공통 헬퍼 — 재활·복지센터 찾기에서 사용 ===== */
+  var lastKnownPos = null;   // 마지막으로 확인된 GPS 위치
+
+  function geoErrMsg(err){
+    if(err && err.code === 1){ return '❌ 위치 권한이 거부되었습니다. 주소창의 자물쇠(또는 ⓘ) → 위치 → “허용”으로 바꾼 뒤 다시 시도해 주세요.'; }
+    if(err && err.code === 2){ return '❌ 위치를 확인할 수 없습니다(신호 없음). 실외에서 잠시 후 다시 시도해 주세요.'; }
+    if(err && err.code === 3){ return '❌ 위치 확인 시간이 초과되었습니다. 다시 시도해 주세요.'; }
+    return '❌ 위치를 가져오지 못했습니다.';
+  }
+  function insecureWarn(){
+    // 보안 컨텍스트(localhost/https)가 아니면 브라우저가 GPS를 차단함
+    return (!window.isSecureContext && location.protocol === 'file:');
+  }
+  /* 배경 클릭 시 모달 닫기 */
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){
+      if(e.target === m){
+        if(m.id === 'exModal'){ closeExercise(); }
+        else if(m.id === 'stretchModal'){ closeStretch(); }
+        else if(m.id === 'videoModal'){ closeVideo(); }
+        else { m.classList.remove('open'); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
